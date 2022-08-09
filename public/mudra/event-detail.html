@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<meta name="author" content="">
+<title>Mudra Education</title>
+
+<!-- Favicons-->
+<link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+<!-- GOOGLE WEB FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- BASE CSS -->
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/menu.css" rel="stylesheet">
+<link href="css/vendors.css" rel="stylesheet">
+<link href="css/icon_fonts/css/all_icons_min.css" rel="stylesheet">
+
+<style>
+.event-strip .name{font-size:15px; color:#be1f2c; font-weight:500; margin-left:12px}
+.event-strip span{font-size:14px; font-weight:400; color:#555}
+.event-thumb{width:60px; height:60px; border:4px solid #f8f8f8; border-radius: 50%!important; float:left}
+.event-social{float:right; display:flex}
+/*.event-social .fb{background:#3a5795; color:#fff; padding:15px 23px 15px 15px; border-radius:5px; margin-right:10px}
+.event-social .fb:hover{background:#314781;}
+.event-social .fb i{font-size:18px; border-right:1px solid #fff; padding-right:5px; margin-right:5px; margin-top:0px!important; position:absolute; width:25px}
+.event-social .fb span{ float:left; color:#fff; padding-left:32px;}
+.event-social .fb:hover span{ text-decoration:underline}
+
+.event-social .twit{background:#4FB8DD; color:#fff; padding:15px 23px 15px 18px; border-radius:5px;}
+.event-social .twit:hover{background:#4396dc;}
+.event-social .twit i{font-size:18px; border-right:1px solid #fff; padding-right:10px; margin-right:5px; margin-top:0px!important; position:absolute; width:26px}
+.event-social .twit span{ float:left; color:#fff; padding-left:32px;}
+.event-social .twit:hover span{ text-decoration:underline}*/
+
+.event-social .share{ text-align:center; margin-right:10px;line-height: 16px;}
+.event-social .share span{font-size:20px; color:#be1f2c; font-weight:600;}
+.event-social .share b{font-size:13px; color:#000;}
+
+.event-social a{font-size:16px; color:#fff; width:36px; height:36px; line-height:39px; text-align:center; border-radius:5px; margin-right:5px}
+
+.event-social .fb{background:#3a5795;}
+.event-social .fb:hover{background:#314781;}
+
+.event-social .twit{background:#4FB8DD;}
+.event-social .twit:hover{background:#4396dc;}
+
+.event-social .linkd{background:#0074b2;}
+.event-social .linkd:hover{background:#0069a1;}
+
+.event-social .yt{background:#ff0000;}
+.event-social .yt:hover{background:#e60202;}
+
+.event-social .insta{background:#a43a94; margin-right:0px}
+.event-social .insta:hover{background:#f45047;}
+
+.custom-model-main{
+  text-align: center;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* z-index: 1050; */
+  -webkit-overflow-scrolling: touch;
+  outline: 0;
+  opacity: 0;
+  -webkit-transition: opacity 0.15s linear, z-index 0.15;
+  -o-transition: opacity 0.15s linear, z-index 0.15;
+  transition: opacity 0.15s linear, z-index 0.15;
+  z-index: -1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.model-open {
+  z-index: 99999;
+  opacity: 1;
+  overflow: hidden;
+}
+.custom-model-inner {
+  -webkit-transform: translate(0, -25%);
+  -ms-transform: translate(0, -25%);
+  transform: translate(0, -25%);
+  -webkit-transition: -webkit-transform 0.3s ease-out;
+  -o-transition: -o-transform 0.3s ease-out;
+  transition: -webkit-transform 0.3s ease-out;
+  -o-transition: transform 0.3s ease-out;
+  transition: transform 0.3s ease-out;
+  transition: transform 0.3s ease-out, -webkit-transform 0.3s ease-out;
+  display: inline-block;
+  vertical-align: middle;
+  width: 600px;
+  margin: 30px auto;
+  max-width: 97%;
+}
+.custom-model-wrap {
+  display: block;
+  width: 100%;
+  position: relative;
+  background-color: #fff;
+  border: 1px solid #999;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  background-clip: padding-box;
+  outline: 0;
+  text-align: left;
+  padding:15px 15px 10px 15px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+.model-open .custom-model-inner {
+  -webkit-transform: translate(0, 0);
+  -ms-transform: translate(0, 0);
+  transform: translate(0, 0);
+  position: relative;
+  z-index: 999;
+}
+.model-open .bg-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 99;
+}
+.bg-overlay {
+  background: rgba(0, 0, 0, 0);
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  -webkit-transition: background 0.15s linear;
+  -o-transition: background 0.15s linear;
+  transition: background 0.15s linear;
+}
+.close-btn {
+  position: absolute;
+  right: 0;
+  top: -35px;
+  cursor: pointer;
+  z-index: 99;
+  font-size: 30px;
+  color: #fff;
+}
+	.custom-model-main:before {
+	  content: "";
+	  display: inline-block;
+	  height: auto;
+	  vertical-align: middle;
+	  margin-right: -0px;
+	  height: 100%;
+	}
+
+</style>
+</head>
+
+<body>
+
+<div id="preloader" class="Fixed">
+<div data-loader="circle-side"></div>
+</div>
+<!-- /Preload-->
+
+<div id="page">
+<header class="header_sticky">
+<a href="#menu" class="btn_mobile"><div class="hamburger hamburger--spin" id="hamburger"><div class="hamburger-box"><div class="hamburger-inner"></div></div></div></a>
+<!-- /btn_mobile-->
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-3 col-6">
+<div id="logo_home"><a href="index.html" title="Logo"><img src="img/logo.png"></a></div>
+</div>
+<div class="col-lg-9 col-6">
+<ul id="top_access" class="d-flex align-items-center">
+<li><a href="signup.html" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Sign Up" aria-label="Sign Up"><i class="pe-7s-add-user"></i></a></li>
+<li><a href="login.html" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Login" aria-label="Login"><i class="pe-7s-user"></i></a>
+</li>
+</ul>
+<nav id="menu" class="main-menu">
+<ul>
+<li><span><a href="about-mudra-education.html">About</a></span>
+<ul>
+<li><a href="about-mudra-education.html">About Mudra Education</a></li>
+<li><a href="about-scholarship.html">About Scholarship</a></li>
+</ul>
+</li>
+<li><span><a href="scholarships.html">Scholarships</a></span></li>
+<li><span><a href="eduloan.html">Edu Loan</a></span></li>
+<li><span><a href="universities.html">Universities</a></span></li>
+<li><span><a href="blog.html">Blog</a></span></li>
+<li><span><a href="testimonials.html">Testimonials</a></span></li>
+<li><span><a href="contact.html">Contact</a></span></li>
+<li><span><a href="#0">More</a></span>
+<ul>
+<li><a href="courier-transcripts.html">Courier transcripts</a></li>
+<li><a href="articles.html">Articles</a></li>
+<li><a href=".eventshtml">Events</a></li>
+<li><a href="internships.html">Internships</a></li>
+</ul>
+</li>
+<li><a href="we-are-hiring.html" class="btn_1 text-center" style="color:#fff!important; padding:8px 20px;">We're Hiring</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</header>
+
+<main class="theia-exception">
+<div id="breadcrumb">
+<div class="container-fluid">
+<ul>
+<li><a href="#">Home</a></li>
+<li>Events</li>
+</ul>
+</div>
+</div>
+
+
+<div class="container margin_60_35">
+<div class="row">
+<div class="col-lg-1"></div>
+
+<div class="col-lg-10">
+<div class="strip_list fadeIn">
+
+<div class="row">
+
+<div class="col-md-8">
+<img src="img/event.jpg" class="img-fluid" alt="">
+<div class="row d-flex align-items-center mt-3 mb-2 border-bottom pb-3">
+<div class="col-md-8">
+<div class="wrapper pb-0">
+<h6>How to Get An Education Loan Through WeMakeScholars? (In Hindi) India</h6>
+</div>
+</div>
+<div class="col-md-4"><a href="#MyModal" class="btn_1 text-center pt-3 pb-3 w-100 event-popup-btn">Watch Video</a></div>
+</div>
+
+<div class="row event-strip mb-4 d-flex align-items-center">
+<div class="col-md-6 d-flex align-items-center">
+<img src="img/avatar2.jpg" class="event-thumb" alt="">
+<div class="name">Kanika Sharma<br>
+<span>01 Sep, 2020 &nbsp; | &nbsp; 07:00 AM - 07:30 PM</span>
+</div>
+</div>
+<div class="col-md-6">
+<div class="event-social d-flex align-items-center">
+<div class="share"><span>2.9K</span><br><b>SHARES</b></div>
+<!--a href="#" class="fb"><i class="social_facebook"></i> <span>Facebook</span></a>
+<a href="#" class="twit"><i class="social_twitter"></i> <span>Twitter</span></a-->
+<a href="#" class="fb"><i class="social_facebook"></i></a>
+<a href="#" class="twit"><i class="social_twitter"></i></a>
+<a href="#" class="linkd"><i class="social_linkedin"></i></a>
+<a href="#" class="yt"><i class="social_youtube"></i></a>
+<a href="#" class="insta"><i class="social_instagram"></i></a>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="wrapper pb-0 text-justify">
+<h6 class="mt-1 mb-1">Event Description</h6>
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+
+<h6 class="mt-3 mb-1">What is MudraEducationTrust?</h6>
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+
+<h6 class="mt-3 mb-1">How  MudraEducationTrust makes the process easy for students seeking an education loan for abroad in India, especially from government banks?</h6>
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+
+<h6 class="mt-3 mb-1">Better experience of processing applications for student loans</h6>
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+<img src="img/ieltsAd.jpg" class="img-fluid" alt="">
+<a href="" class="btn_1 text-center pt-3 pb-3 w-100 mt-2 mb-3" style="color:#fff!important;">Apply Now For Scholarship</a>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+<footer>
+<div class="container margin_60_35">
+<div class="row">
+
+<div class="col-lg-2 col-md-4">
+<h5>By subject</h5>
+<ul class="links">
+<li><a href="">Arts Scholarships</a></li>
+<li><a href="">Architecture Scholarships</a></li>
+<li><a href="">Sports Scholarships</a></li>
+<li><a href="">Engineering Scholarships</a></li>
+<li><a href="">Law Scholarships</a></li>
+<li><a href="">MBA scholarships</a></li>
+<li><a href="">Undergraduate Scholarships</a></li>
+<li><a href="">Masters Scholarships</a></li>
+<li><a href="">PhD Scholarships</a></li>
+<li><a href="">Post-Doc Fellowships</a></li>
+<li><a href="">Scholarships for women</a></li>
+<li><a href="">Postgraduate scholarships</a></li>
+</ul>
+</div>
+
+<div class="col-lg-2 col-md-4">
+<h5>By nationality</h5>
+<ul class="links">
+<li><a href="">International Scholarships</a></li>
+<li><a href="">Scholarships for India</a></li>
+<li><a href="">Scholarships for Pakistani</a></li>
+<li><a href="">Scholarships for China</a></li>
+<li><a href="">Scholarships for UK</a></li>
+<li><a href="">Scholarships for Malaysia</a></li>
+<li><a href="">Scholarships for Canada</a></li>
+<li><a href="">Scholarships for School</a></li>
+<li><a href="">Scholarships for African</a></li>
+<li><a href="">Fulbright Scholarships</a></li>
+<li><a href="">Commonwealth Scholarship</a></li>
+<li><a href="">Inspire fellowship</a></li>
+</ul>
+</div>
+
+<div class="col-lg-2 col-md-4">
+<h5>By subject</h5>
+<ul class="links">
+<li><a href="">Arts Scholarships</a></li>
+<li><a href="">Architecture Scholarships</a></li>
+<li><a href="">Sports Scholarships</a></li>
+<li><a href="">Engineering Scholarships</a></li>
+<li><a href="">Law Scholarships</a></li>
+<li><a href="">MBA scholarships</a></li>
+<li><a href="">Undergraduate Scholarships</a></li>
+<li><a href="">Masters Scholarships</a></li>
+<li><a href="">PhD Scholarships</a></li>
+<li><a href="">Post-Doc Fellowships</a></li>
+<li><a href="">Scholarships for women</a></li>
+<li><a href="">Postgraduate scholarships</a></li>
+</ul>
+</div>
+
+<div class="col-lg-2 col-md-4">
+<h5>By nationality</h5>
+<ul class="links">
+<li><a href="">International Scholarships</a></li>
+<li><a href="">Scholarships for India</a></li>
+<li><a href="">Scholarships for Pakistani</a></li>
+<li><a href="">Scholarships for China</a></li>
+<li><a href="">Scholarships for UK</a></li>
+<li><a href="">Scholarships for Malaysia</a></li>
+<li><a href="">Scholarships for Canada</a></li>
+<li><a href="">Scholarships for School</a></li>
+<li><a href="">Scholarships for African</a></li>
+<li><a href="">Fulbright Scholarships</a></li>
+<li><a href="">Commonwealth Scholarship</a></li>
+<li><a href="">Inspire fellowship</a></li>
+</ul>
+</div>
+
+<div class="col-lg-2 col-md-4">
+<h5>By subject</h5>
+<ul class="links">
+<li><a href="">Arts Scholarships</a></li>
+<li><a href="">Architecture Scholarships</a></li>
+<li><a href="">Sports Scholarships</a></li>
+<li><a href="">Engineering Scholarships</a></li>
+<li><a href="">Law Scholarships</a></li>
+<li><a href="">MBA scholarships</a></li>
+<li><a href="">Undergraduate Scholarships</a></li>
+<li><a href="">Masters Scholarships</a></li>
+<li><a href="">PhD Scholarships</a></li>
+<li><a href="">Post-Doc Fellowships</a></li>
+<li><a href="">Scholarships for women</a></li>
+<li><a href="">Postgraduate scholarships</a></li>
+</ul>
+</div>
+
+<div class="col-lg-2 col-md-4">
+<h5>By nationality</h5>
+<ul class="links">
+<li><a href="">International Scholarships</a></li>
+<li><a href="">Scholarships for India</a></li>
+<li><a href="">Scholarships for Pakistani</a></li>
+<li><a href="">Scholarships for China</a></li>
+<li><a href="">Scholarships for UK</a></li>
+<li><a href="">Scholarships for Malaysia</a></li>
+<li><a href="">Scholarships for Canada</a></li>
+<li><a href="">Scholarships for School</a></li>
+<li><a href="">Scholarships for African</a></li>
+<li><a href="">Fulbright Scholarships</a></li>
+<li><a href="">Commonwealth Scholarship</a></li>
+<li><a href="">Inspire fellowship</a></li>
+</ul>
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+<div class="col-md-8">
+<ul id="additional_links">
+<li><a href="eligibility-criteria.html">Eligibility Criteria</a></li>
+<li><a href="terms-conditions.html">Terms and Conditions</a></li>
+<li><a href="privacy-policy.html">Privacy Policy</a></li>
+<li><a href="disclaimer.html">Disclaimer</a></li>
+<li><a href="copyright-policy.html">Copyright Policy</a></li>
+<li><a href="cancellation-refund.html">Cancellation and Refund</a></li>
+</ul>
+</div>
+<div class="col-md-4">
+<div id="copy">Copyright © 2022 all rights reserved</div>
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+<!-- page -->
+
+<div id="toTop"></div>
+<!-- Back to top button -->
+
+<!-- The Modal -->
+<div class="custom-model-main">
+<div class="custom-model-inner">        
+<div class="close-btn">×</div>
+<div class="custom-model-wrap">
+<div class="pop-up-content-wrap">
+<iframe width="100%" height="315" src="https://www.youtube.com/embed/Ot89Bjd48d4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+</div>  
+</div>  
+<div class="bg-overlay"></div>
+</div> 
+
+
+<!-- COMMON SCRIPTS -->
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/common_scripts.min.js"></script>
+<script src="js/functions.js"></script>
+<script>
+$(".event-popup-btn").on('click', function() {
+  $(".custom-model-main").addClass('model-open');
+}); 
+$(".close-btn, .bg-overlay").click(function(){
+  $(".custom-model-main").removeClass('model-open');
+});
+
+</script>
+</body>
+</html>
