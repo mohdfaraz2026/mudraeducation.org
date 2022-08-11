@@ -209,7 +209,6 @@ Route::middleware(['stdLoggedIn'])->group(function () {
     Route::prefix('scholarship')->group(function () {
         Route::get('/application', [StudentApplicationFc::class, 'studentApplication']);
         Route::get('/shortlist', [StudentApplicationFc::class, 'shortlist']);
-        Route::get('/{scholarship_id}/{slug}/apply', [StudentApplicationFc::class, 'apply']);
         Route::post('/apply', [StudentApplicationFc::class, 'applyScholarship']);
         Route::get('/personal-details', [StudentApplicationFc::class, 'personalDetails']);
         Route::post('/personal-details', [StudentApplicationFc::class, 'addPersonalDetails']);
@@ -223,11 +222,14 @@ Route::middleware(['stdLoggedIn'])->group(function () {
         Route::post('/upload-documents', [StudentApplicationFc::class, 'uploadDocuments']);
 
         Route::post('/check-eligibility', [StudentApplicationFc::class, 'checkEligibility']);
+
+        Route::get('/{scholarship_id}/{slug}/apply', [StudentApplicationFc::class, 'apply']);
     });
     Route::get('/student-logout', function () {
         session()->forget('student_id');
         session()->forget('student_test_start');
         session()->forget('end_time');
+        session()->forget('student_name');
         return redirect('login');
     });
     Route::get('/student/tests', [StudentFc::class, 'tests']);

@@ -46,7 +46,7 @@ $current_url = Request::path();
               </div>
               <div class="col-md-2 col-6 mb-sm-15 d-lg-none d-md-none d-xl-none d-sm-block d-xs-block">
                 <div class="expire-box">
-                  {{ $dl }}
+                  {!! $dl !!}
                 </div>
               </div>
               <div class="col-md-8">
@@ -80,9 +80,10 @@ $current_url = Request::path();
               </div>
               <div class="col-md-2 d-lg-block d-md-block d-xl-block d-sm-none d-xs-none d-none">
                 <div class="expire-box" style="height:60%;">
-                  {{ $dl }}
+                  {!! $dl !!}
                 </div>
               </div>
+              @if ($dtexp==false)
               <ul>
                 <li class="btn" id="addShortlistBtn">
                   @if (session()->get('student_id'))
@@ -130,6 +131,7 @@ $current_url = Request::path();
                   @endif
                 </li>
               </ul>
+              @endif
             </div>
           </div>
 

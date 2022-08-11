@@ -245,9 +245,11 @@ if ($provider_type_id != '') {
               $today = date('Y-m-d');
               $deadline = $row->deadline;
               if ($today > $deadline) {
-                  $dl = 'Expired try next time';
+                $dl = '<span class="text-danger">Expired</span><br>Try next time';
+                $dtexp = true;
               } else {
-                  $dl = 'Expires in ' . dateDiff($today, $deadline) . ' days';
+                $dl = 'Expires in ' . dateDiff($today, $deadline) . ' days';
+                $dtexp = false;
               }
               //$levels = '';
               $levelArray = [];
@@ -270,7 +272,7 @@ if ($provider_type_id != '') {
                 </div>
                 <div class="col-md-2 col-6 mb-sm-15 d-lg-none d-md-none d-xl-none d-sm-block d-xs-block">
                   <div class="expire-box">
-                    {{ $dl }}
+                    {!! $dl !!}
                   </div>
                 </div>
                 <div class="col-md-8">
@@ -299,13 +301,13 @@ if ($provider_type_id != '') {
                 </div>
                 <div class="col-md-2 d-lg-block d-md-block d-xl-block d-sm-none d-xs-none d-none">
                   <div class="expire-box">
-                    {{ $dl }}
+                    {!! $dl !!}
                   </div>
                 </div>
                 <ul>
-                  <li class="btn">
+                  {{-- <li class="btn">
                     <a href="javascript:void()"><i class="icon-star-2"></i> Shortlist</a>
-                  </li>
+                  </li> --}}
                   <li class="btn-bdr">
                     <a href="{{ url('scholarship/' . $row->id . '/' . $row->slug) }}"><i class="icon-edit"></i> View
                       &

@@ -109,13 +109,13 @@ use App\Models\CreateExams;
                       <label>Exam Date<span class="text-danger">*</span></label>
                       <select class="form-control" name="exam_date" id="exam_date" required>
                         <option value="">Select</option>
-                        @php
+                        {{-- @php
                           $today = date('Y-m-d');
                           $ed = CreateExams::where('exam_date', '>', $today)->get();
                         @endphp
                         @foreach ($ed as $ed)
                           <option value="{{ $ed->exam_date }}">{{ $ed->exam_date }}</option>
-                        @endforeach
+                        @endforeach --}}
                       </select>
                       <span class="text-danger">
                         @error('exam_date')

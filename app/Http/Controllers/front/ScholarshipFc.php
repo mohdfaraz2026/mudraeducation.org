@@ -108,9 +108,11 @@ class ScholarshipFc extends Controller
         $today = date('Y-m-d');
         $deadline = $schdet->deadline;
         if ($today > $deadline) {
-            $dl = 'Expired try next time';
+            $dl = '<span class="text-danger">Expired</span><br>Try next time';
+            $dtexp = true;
         } else {
             $dl = 'Expires in ' . dateDiff($today, $deadline) . ' days';
+            $dtexp = false;
         }
         //$levels = '';
         $levelArray = [];
@@ -126,7 +128,7 @@ class ScholarshipFc extends Controller
 
         $provider = Provider::find($schdet->provider_id);
         $filter_level = Level::all();
-        $data = compact('schdet', 'dl', 'lvls', 'subjects', 'provider', 'filter_level');
+        $data = compact('schdet', 'dl', 'lvls', 'subjects', 'provider', 'filter_level','dtexp');
         return view('front.scholarship-detail')->with($data);
     }
     public function scholarshipDetailInstruction()

@@ -50,9 +50,11 @@
                             //$current_time = '2022-07-20 12:00:00';
                           @endphp
                           @if ($row->getApplication->payment_status == 'Success' || $row->getApplication->payment_status == 'Free')
-                            @if ($current_time > $row->getExamDet->start_time)
+                            @if ($current_time > $row->getExamDet->start_time && $current_time < $row->getExamDet->end_time )
                               <a href="{{ url('test/' . $row->getExamDet->token) }}"
                                 class="btn btn-sm btn-success">Join</a>
+                            @elseif ($current_time > $row->getExamDet->end_time)
+                            <span class='text-danger'>Exam expired</span>
                             @else
                               <a onclick="showMessage('{{ $start_time }}')" href="javascript:void()"
                                 class="btn btn-sm btn-info">Join</a><br>
@@ -83,6 +85,9 @@
 
     function showMessage2() {
       $('#messSpan2').html("<span class='text-danger'>Payment pending , You can't joined</span>");
+    }
+    function showMessage3() {
+      $('#messSpan3').html("<span class='text-danger'>Exam expired</span>");
     }
   </script>
 @endsection

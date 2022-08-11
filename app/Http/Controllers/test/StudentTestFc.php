@@ -22,17 +22,28 @@ class StudentTestFc extends Controller
         // die;
         $student_id = session()->get('student_id');
         $ae = AsignExam::where(['exam_id' => $exam->id, 'student_id' => $student_id])->first();
-        if ($ae->attended == 0) {
+        $finish_time = date('Y-m-d H:i:s',strtotime($ae->attended_at . '+'.$exam->duration.' minutes'));
+        if ($ae->attended == 0 && $ae->submitted==0) {
             if ($ct > $exam->start_time && $ct < $exam->end_time) {
                 $data = compact('exam');
                 return view('test.instruction')->with($data);
             } else {
-                session()->flash('emsg', 'The test will start at ' . getFormattedDate($exam->start_time, 'd M Y - h:i A') . ' and end at ' . getFormattedDate($exam->end_time, 'd M Y - h:i A') . ' .');
-                return redirect('profile/success');
+                if($ct < $exam->start_time){
+                    session()->flash('emsg', 'The test will start at ' . getFormattedDate($exam->start_time, 'd M Y - h:i A') . ' and end at ' . getFormattedDate($exam->end_time, 'd M Y - h:i A') . ' .');
+                    return redirect('student/tests');
+                }else if($ct > $exam->end_time){
+                    session()->flash('emsg', 'This test has been expired.');
+                    return redirect('student/tests');
+                }
+                // session()->flash('emsg', 'The test will start at ' . getFormattedDate($exam->start_time, 'd M Y - h:i A') . ' and end at ' . getFormattedDate($exam->end_time, 'd M Y - h:i A') . ' .');
+                // return redirect('profile/success');
             }
-        } else {
+        } else if(($ae->attended == 1 && $ae->submitted==1) || ($ae->attended == 1 && $ct > $finish_time)) {
             session()->flash('emsg', 'You already attended this test.');
             return redirect('student/attended-test/' . $ae->id);
+        }else{
+            $data = compact('exam');
+            return view('test.instruction')->with($data);
         }
     }
     public function startTest($token)

@@ -400,10 +400,11 @@ class StudentApplicationFc extends Controller
     {
         //echo $id;
         $where = ['course_category_id' => $request['course_id'], 'scholarship_id' => $request['scholarship_id']];
-        $field = CreateExams::where($where)->get();
+        $today = date('Y-m-d');
+        $field = CreateExams::where($where)->where('exam_date', '>=', $today)->get();
         $output = '<option value="">Select Date</option>';
         foreach ($field as $row) {
-            $output .= '<option value="' . $row->exam_date . '">' . $row->exam_date . '</option>';
+            $output .= '<option value="' . $row->exam_date . '">' . getFormattedDate($row->exam_date,'d-M-Y') . '</option>';
         }
         echo $output;
     }
