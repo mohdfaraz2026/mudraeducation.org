@@ -61,7 +61,7 @@ class CreateExamsC extends Controller
             $field->exam_date = $request['exam_date'];
             $field->start_time = $request['start_time'];
             $field->end_time = $request['end_time'];
-            $field->token = Str::random(50);
+            $field->token = Str::random(10);
             $field->save();
         }
         session()->flash('smsg', 'New record has been added successfully.');

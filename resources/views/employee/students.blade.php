@@ -380,7 +380,7 @@ $qs = http_build_query($url_arr);
       });
       //alert(users_arr);
       $.ajax({
-        url: "{{ url('common/update-bulk-field') }}",
+        url: "{{ url('common/
         type: 'GET',
         data: {
           ids: users_arr,

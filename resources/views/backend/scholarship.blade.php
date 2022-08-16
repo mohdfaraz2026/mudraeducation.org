@@ -155,8 +155,7 @@ use App\Models\Level;
                               $prv = Provider::where('provider_type_id', $sd->provider_type_id)->get();
                             @endphp
                             @foreach ($prv as $prv)
-                              <option value="{{ $prv->id }}"
-                                {{ $sd->provider_id == $prv->id ? 'Selected' : '' }}>
+                              <option value="{{ $prv->id }}" {{ $sd->provider_id == $prv->id ? 'Selected' : '' }}>
                                 {{ $prv->provider_name }}</option>
                             @endforeach
                           @endif

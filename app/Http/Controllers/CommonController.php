@@ -36,4 +36,8 @@ class CommonController extends Controller
     {
         echo $result = DB::table($request->tbl)->whereIn('id', $request->ids)->update([$request->col => $request->val]);
     }
+    public function updateFieldById(Request $request)
+    {
+        echo $result = DB::table($request->tbl)->where('id', $request->id)->update([$request->col => $request->val]);
+    }
 }

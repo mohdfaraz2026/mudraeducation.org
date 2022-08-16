@@ -175,6 +175,7 @@
                         <th>End Time</th>
                         <th>Duration</th>
                         <th>Question Paper</th>
+                        <th>Show Result</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -199,6 +200,14 @@
                               class="waves-effect waves-light btn btn-xs btn-info">
                               <i class="fa fa-plus" aria-hidden="true"></i>
                             </a>
+                          </td>
+                          <td id="statustd{{ $row->id }}">
+                            <span id="asts{{ $row->id }}"
+                              class="badge badge-success {{ $row->show_result == 1 ? '' : 'hide-this' }}"
+                              onclick="changeStatus('{{ $row->id }}','0')">Active</span>
+                            <span id="ists{{ $row->id }}"
+                              class="badge badge-danger {{ $row->show_result == 0 ? '' : 'hide-this' }}"
+                              onclick="changeStatus('{{ $row->id }}','1')">Inactive</span>
                           </td>
                           <td>
                             <a title="Delete" href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"
@@ -233,14 +242,16 @@
   <script>
     function changeStatus(id, val) {
       //alert(id);
-      var tbl = 'users';
+      var tbl = 'create_exams';
+      var col = 'show_result';
       $.ajax({
-        url: "{{ url('common/change-status') }}",
+        url: "{{ url('common/update-field') }}",
         method: "GET",
         data: {
           id: id,
-          tbl: tbl,
-          val: val
+          val: val,
+          col: col,
+          tbl: tbl
         },
         success: function(data) {
           if (data == '1') {

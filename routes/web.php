@@ -651,7 +651,8 @@ Route::middleware(['userLoggedIn'])->group(function () {
 Route::prefix('common')->group(function () {
     Route::get('/get-spc-by-cat', [CommonController::class, 'getSpcByCat']);
     Route::get('/change-status', [CommonController::class, 'changeStatus']);
-    Route::get('/update-bulk-field', [CommonController::class, 'updateField']);
+    Route::get('/', [CommonController::class, 'updateField']);
+    Route::get('/update-field', [CommonController::class, 'updateFieldById']);
     Route::get('/get-lead-sub-status-by-status', [CommonController::class, 'getSubStatusByStatus']);
     Route::get('/add-student-follow-up', [StudentFollowUpC::class, 'addFollowup']);
     Route::get('/get-last-follow-up', [StudentFollowUpC::class, 'getLastFollowUp']);
