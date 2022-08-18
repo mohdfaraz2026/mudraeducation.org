@@ -72,9 +72,9 @@ $ct = date('Y-m-d H:i:s');
 
             @if ($row->getExamDet->show_result==1)
             <div class="box_general_3">
+                <h5 class="text-info">Section Wise Result</h5>
+                <p>Your detailed section performance is shown below.</p>
                 <div class="row">
-                    <h5 class="text-info">Section Wise Result</h5>
-                    <p>Your detailed section performance is shown below.</p>
                     <table class="table table-striped">
                         <thead>
                             <tr>
@@ -128,8 +128,8 @@ $ct = date('Y-m-d H:i:s');
                 </div>
             </div>
             <div class="box_general_3">
+                <h5 class="text-info">Total Result</h5>
                 <div class="row">
-                    <h5 class="text-info">Total Result</h5>
                     <table class="table table-striped">
                         <thead>
                             <tr>

@@ -74,40 +74,41 @@ class StudentC extends Controller
 
         $nat = Student::select('nationality')->where('nationality', '!=', '')->distinct()->get();
 
-        $lt = LeadType::with(['getLeadCount' => function ($query) use ($request) {
-            if ($request->has('nationality') && $request->nationality != '') {
-                $query->where('nationality', $request->nationality);
-            }
-            if ($request->has('level') && $request->level != '') {
-                $query->where('current_qualification_level', $request->level);
-            }
-            if ($request->has('course') && $request->course != '') {
-                $query->where('intrested_course_category', $request->course);
-            }
-            if ($request->has('from') && $request->from != '') {
-                $from = date('Y-m-d', strtotime($request->from . '-1 days'));
-                $query->whereDate('created_at', '>', $from);
-            }
-            if ($request->has('to') && $request->to != '') {
-                $to = date('Y-m-d', strtotime($request->to . '+1 days'));
-                $query->whereDate('created_at', '<', $to);
-            }
-            if ($request->has('lead_status') && $request->lead_status != '') {
-                $query->where('lead_status', $request->lead_status);
-            }
-            if ($request->has('lead_sub_status') && $request->lead_sub_status != '') {
-                $query->where('lead_sub_status', $request->lead_sub_status);
-            }
+        // $lt = LeadType::with(['getLeadCount' => function ($query) use ($request) {
+        //     if ($request->has('nationality') && $request->nationality != '') {
+        //         $query->where('nationality', $request->nationality);
+        //     }
+        //     if ($request->has('level') && $request->level != '') {
+        //         $query->where('current_qualification_level', $request->level);
+        //     }
+        //     if ($request->has('course') && $request->course != '') {
+        //         $query->where('intrested_course_category', $request->course);
+        //     }
+        //     if ($request->has('from') && $request->from != '') {
+        //         $from = date('Y-m-d', strtotime($request->from . '-1 days'));
+        //         $query->whereDate('created_at', '>', $from);
+        //     }
+        //     if ($request->has('to') && $request->to != '') {
+        //         $to = date('Y-m-d', strtotime($request->to . '+1 days'));
+        //         $query->whereDate('created_at', '<', $to);
+        //     }
+        //     if ($request->has('lead_status') && $request->lead_status != '') {
+        //         $query->where('lead_status', $request->lead_status);
+        //     }
+        //     if ($request->has('lead_sub_status') && $request->lead_sub_status != '') {
+        //         $query->where('lead_sub_status', $request->lead_sub_status);
+        //     }
 
-        }]);
-        $lt = $lt->with(['getAsignLead' => function ($query) use ($request) {
-            if ($request->has('asign') && $request->asign != '') {
-                $query->where('user_id', $request->asign);
-            }
-        }]);
-        $lt = $lt->get();
-        // printArray($rows->toArray());
-        // die;
+        // }]);
+        // $lt = $lt->with(['getAsignLead' => function ($query) use ($request) {
+        //     if ($request->has('asign') && $request->asign != '') {
+        //         $query->where('user_id', $request->asign);
+        //     }
+        // }]);
+        // $lt = $lt->get();
+        //printArray($lt->toArray());
+        $lt = LeadType::all();
+        //die;
         $alt = LeadType::all();
         $fuptype = FollowUpType::all();
         $fupstatus = FollowUpStatus::all();

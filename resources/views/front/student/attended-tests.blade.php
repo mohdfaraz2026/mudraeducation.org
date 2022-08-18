@@ -35,7 +35,6 @@ $ctp = strtotime(date('Y-m-d H:i:s'));
                       <th>Scholarship</th>
                       <th>Exam Date</th>
                       <th>Attended At</th>
-                      <th>Result</th>
                       <th>Status</th>
                       <th>Action</th>
                     </tr>
@@ -51,7 +50,6 @@ $ctp = strtotime(date('Y-m-d H:i:s'));
                         <td><b><a href="javascript:void()">{{ $row->getExamDet->getScholarship->name }}</a></b></td>
                         <td><b>{{ getFormattedDate($row->getExamDet->exam_date, 'd M Y') }}</b></td>
                         <td><b>{{ getFormattedDate($row->attended_at, 'd M Y  h:i A') }}</b></td>
-                        <td>{{ $row->result ?? 'Not declared' }}</td>
                         <td>
                           @if ($row->submitted == 1 || $row->getExamDet->end_time < $ct || $end_time < $ctp)
                             <span @class(['text-success', 'font-bold' => true])>Submitted</span>

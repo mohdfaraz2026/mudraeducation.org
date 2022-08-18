@@ -4,7 +4,10 @@ use App\Models\CourseCategory;
 use App\Models\Specialization;
 use App\Models\Level;
 use App\Models\Student;
+
+
 $clt = Request::segment(3) ?? 'new';
+
 unset($_GET['page']);
 $url_arr = array_filter($_GET);
 $qs = http_build_query($url_arr);
@@ -54,7 +57,6 @@ $qs = http_build_query($url_arr);
                 <h4 class="box-title text-info"> Filter</h4>
                 <form method="get" class="form" enctype="multipart/form-data">
                   <hr class="my-15">
-                  {{-- @csrf --}}
                   <div class="row">
                     <div class="form-group col-md-3 col-sm-12">
                       <label>Nationality</label>
@@ -141,9 +143,45 @@ $qs = http_build_query($url_arr);
             <div class="box">
               <div class="box-body">
                 @foreach ($lt as $lt)
-                  <a href="{{ url('admin/students/' . $lt->slug . '?' . $qs) }}"
-                    class="btn btn-sm btn-{{ $clt == $lt->slug ? 'success' : 'info btn-outline' }}">{{ $lt->title }}
-                    {{ $lt->getLeadCount->count() }} </a>
+                    @php
+                    $ltc = Student::with('getLevel', 'getCourse', 'getLastFup', 'getAC');
+
+                    if (isset($_GET['nationality']) && $_GET['nationality'] != '') {
+                        $ltc = $ltc->where('nationality', $_GET['nationality']);
+                    }
+                    if (isset($_GET['level']) && $_GET['level'] != '') {
+                        $ltc = $ltc->where('current_qualification_level', $_GET['level']);
+                    }
+                    if (isset($_GET['course']) && $_GET['course'] != '') {
+                        $ltc = $ltc->where('intrested_course_category', $_GET['course']);
+                    }
+                    if (isset($_GET['asign']) && $_GET['asign'] != '') {
+                        $fasign = $_GET['asign'];
+                        $ltc = $ltc->whereHas('getAC', function ($query) use ($fasign) {
+                            $query->where('user_id', $_GET['asign']);
+                        });
+                    }
+                    if (isset($_GET['from']) && $_GET['from'] != '') {
+                        $from = date('Y-m-d', strtotime($_GET['from'] . '-1 days'));
+                        $ltc = $ltc->whereDate('created_at', '>', $from);
+                    }
+                    if (isset($_GET['to']) && $_GET['to'] != '') {
+                        $to = date('Y-m-d', strtotime($_GET['to'] . '+1 days'));
+                        $ltc = $ltc->whereDate('created_at', '<', $to);
+                    }
+                    if (isset($_GET['lead_status']) && $_GET['lead_status'] != '') {
+                        $ltc = $ltc->where('lead_status', $_GET['lead_status']);
+                    }
+                    if (isset($_GET['lead_sub_status']) && $_GET['lead_sub_status'] != '') {
+                        $ltc = $ltc->where('lead_sub_status', $_GET['lead_sub_status']);
+                    }
+
+                    $ltc = $ltc->where('lead_type', $lt->slug)->count();
+                    @endphp
+                    <a href="{{ url('admin/students/' . $lt->slug . '?' . $qs) }}"
+                        class="btn btn-sm btn-{{ $clt == $lt->slug ? 'success' : 'info btn-outline' }}">
+                        {{ $lt->title }} {{ $ltc }}
+                    </a>
                 @endforeach
               </div>
             </div>
