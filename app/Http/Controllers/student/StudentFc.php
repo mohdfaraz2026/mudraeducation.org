@@ -8,6 +8,7 @@ use App\Models\AsignExam;
 use App\Models\ExamQuestions;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class StudentFc extends Controller
 {
@@ -120,8 +121,10 @@ class StudentFc extends Controller
 
         $not_visited = $total_question - $total_visited;
 
-        //printArray($rows->toArray());
-        $data = compact('student', 'row', 'total_question', 'answered_question', 'not_answered', 'not_visited', 'marked_question', 'marked_and_answered');
+        $sectionDet = ExamQuestions::with('getSubject')->where(['exam_id' => $row->exam_id])->groupBy('subject_id')->select('subject_id')->get();
+
+        //printArray($user_info->toArray());
+        $data = compact('student', 'row', 'total_question', 'answered_question', 'not_answered', 'not_visited', 'marked_question', 'marked_and_answered','sectionDet','student_id');
         return view('front.student.attended-test-details')->with($data);
     }
     public function success()

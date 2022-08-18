@@ -1,4 +1,6 @@
 @php
+use App\Models\ExamQuestions;
+use App\Models\AnswerSheet;
 $ct = date('Y-m-d H:i:s');
 @endphp
 @extends('front.layouts.main')
@@ -37,6 +39,9 @@ $ct = date('Y-m-d H:i:s');
                     <th>Attended At</th>
                     <td>{{ getFormattedDate($row->attended_at, 'd M Y  h:i A') }}
                     </td>
+                    <th>Submitted At</th>
+                    <td>{{ getFormattedDate($row->submitted_at, 'd M Y  h:i A') }}
+                    </td>
                   </tr>
                 </table>
               </div>
@@ -63,6 +68,89 @@ $ct = date('Y-m-d H:i:s');
                 </table>
               </div>
             </div>
+
+
+            @if ($row->getExamDet->show_result==1)
+            <div class="box_general_3">
+                <div class="row">
+                    <h5 class="text-info">Section Wise Result</h5>
+                    <p>Your detailed section performance is shown below.</p>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Section</th>
+                                <th>Attempted</th>
+                                <th>Correct</th>
+                                <th>accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @php
+                                $grandTotalAttempted = 0;
+                                $grandTotalQuestion = 0;
+                                $grandTotalCA = 0;
+                                $grandTotalAccuracy = 0;
+                            @endphp
+                            @foreach ($sectionDet as $ed)
+                                @php
+                                    $totalQuestion = ExamQuestions::where(['exam_id' =>
+                                    $row->exam_id,'subject_id' => $ed->subject_id])->count();
+
+                                    $grandTotalQuestion = $grandTotalQuestion+$totalQuestion;
+
+                                    $totalAttempted = AnswerSheet::where(['student_id' => $student_id, 'exam_id' => $row->exam_id, 'subject_id' => $ed->subject_id])->where('answer', '!=', '')->count();
+                                    $grandTotalAttempted = $grandTotalAttempted+$totalAttempted;
+
+                                    $anslist = AnswerSheet::with('getAnswer')->where(['student_id' => $student_id, 'exam_id' => $row->exam_id, 'subject_id' => $ed->subject_id])->where('answer', '!=', '')->get();
+                                    //printArray($anslist->toArray());
+                                    $ca = 0;
+                                    foreach ($anslist as $ansd) {
+                                        if($ansd->answer==$ansd->getAnswer->answer){
+                                            $ca++;
+                                        }
+                                    }
+
+                                    $grandTotalCA = $grandTotalCA + $ca;
+
+                                    $accuracy = round(($ca*100)/$totalAttempted,2);
+
+                                    $grandTotalAccuracy = $grandTotalAccuracy+$accuracy;
+                                @endphp
+                                <tr>
+                                    <th>{{$ed->getSubject->subject}}</th>
+                                    <td>{{$totalAttempted}} / {{$totalQuestion}}</td>
+                                    <td>{{$ca}}</td>
+                                    <td>{{$accuracy}} %</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="box_general_3">
+                <div class="row">
+                    <h5 class="text-info">Total Result</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Attempted</th>
+                                <th>Correct</th>
+                                <th>accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Total</th>
+                                <td>{{$grandTotalAttempted}} / {{$grandTotalQuestion}}</td>
+                                <td>{{$grandTotalCA}}</td>
+                                <td>{{$grandTotalAccuracy}} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @endif
           </div>
         </div>
 
