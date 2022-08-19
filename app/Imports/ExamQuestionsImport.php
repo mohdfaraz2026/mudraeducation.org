@@ -32,10 +32,10 @@ class ExamQuestionsImport implements ToCollection, WithHeadingRow, WithChunkRead
             $where = [
                 'exam_id' => $this->exam_id,
                 'subject_id' => $row['subject_id'],
-                'question' => $row['question'],
+                'question' => $row['question']
             ];
-            $data = ExamQuestions::where($where)->first();
-            if (empty($data)) {
+            $data = ExamQuestions::where($where)->count();
+            //if ($data==0) {
                 ExamQuestions::create([
                     'exam_id' => $this->exam_id,
                     'subject_id' => $row['subject_id'],
@@ -50,7 +50,7 @@ class ExamQuestionsImport implements ToCollection, WithHeadingRow, WithChunkRead
                     'image' => $row['image'],
                 ]);
                 $rowsInserted++;
-            }
+            //}
             $totalRows++;
         }
         if ($rowsInserted > 0) {

@@ -223,6 +223,7 @@
             <div class="box">
               <div class="box-header">
                 <h4 class="box-title">Exam Questions List</h4>
+                <div style="float:right"><a href="{{ url('admin/exam-question/export/'.Request::segment(3)) }}" class="btn btn-sm btn-success">Export</a></div>
               </div>
               <div class="box-body">
                 <div class="table-responsive">

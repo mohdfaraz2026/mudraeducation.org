@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Exports\ExamQuestionsExport;
 use App\Http\Controllers\Controller;
 use App\Imports\ExamQuestionsImport;
 use App\Models\CreateExams;
@@ -134,5 +135,21 @@ class ExamQuestionsC extends Controller
                 dd($ex);
             }
         }
+    }
+    public function Export($exam_id)
+    {
+        // printArray($data->all());
+        // die;
+
+        $exam_id = $exam_id;
+
+        //$result = Excel::import(new ExamQuestionsImport($exam_id), $file);
+        return Excel::download(new ExamQuestionsExport($exam_id), 'exam-papper-questions.xlsx');
+        //return (new ExamQuestionsExport($exam_id))->download('exam-papper.xlsx');
+
+            // session()->flash('smsg', 'Data has been imported succesfully.');
+            //return redirect('admin/exam-question/' . $exam_id);
+
+
     }
 }

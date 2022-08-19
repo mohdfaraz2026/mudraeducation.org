@@ -583,12 +583,13 @@ Route::middleware(['adminLoggedIn'])->group(function () {
             Route::post('/update/{id}', [CreateExamsC::class, 'update']);
         });
         Route::prefix('/exam-question')->group(function () {
+            Route::post('/import', [ExamQuestionsC::class, 'Import']);
+            Route::get('/export/{exam_id}', [ExamQuestionsC::class, 'Export']);
             Route::get('/{exam_id}', [ExamQuestionsC::class, 'index']);
             Route::post('/{exam_id}/store', [ExamQuestionsC::class, 'store']);
             Route::get('/delete/{id}', [ExamQuestionsC::class, 'delete']);
             Route::get('/{exam_id}/update/{id}', [ExamQuestionsC::class, 'index']);
             Route::post('/{exam_id}/update/{id}', [ExamQuestionsC::class, 'update']);
-            Route::post('/import', [ExamQuestionsC::class, 'Import']);
         });
         Route::prefix('/exam-instruction')->group(function () {
             Route::get('/{exam_id}', [ExamInstructionC::class, 'index']);
