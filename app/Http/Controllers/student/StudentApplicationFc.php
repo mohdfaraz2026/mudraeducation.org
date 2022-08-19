@@ -91,7 +91,7 @@ class StudentApplicationFc extends Controller
             ]
         );
         $exam_id = $request['exam_id'];
-        $token = Str::random(45);
+        $token = Str::random(25);
         $chksch = Scholarship::find($request['scholarship_id']);
         if($chksch->exam_type=='Free'){
             $payment_status = 'Free';
@@ -111,6 +111,7 @@ class StudentApplicationFc extends Controller
             }
         }
         $field->scholarship_id = $request['scholarship_id'];
+        $field->exam_id = $exam_id;
         $field->std_id = session()->get('student_id');
         $field->status = 1;
         $field->level = $request['level'];

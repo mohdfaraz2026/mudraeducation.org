@@ -72,6 +72,8 @@ $c_url = request()->path();
                     </thead>
                     <tbody>
                       @php
+                    //   printArray($rows->toArray());
+                    //   die;
                       @endphp
                       @foreach ($rows as $row)
                         @php
@@ -98,7 +100,6 @@ $c_url = request()->path();
                           </td>
                           <td>
                             Category - <b>{{ $row->getAsignExam->getExamDet->getCourseCategory->category }}</b><br>
-                            Category - <b>{{ $row->getAsignExam->getExamDet->getScholarship->name }}</b><br>
                             Exam Date -
                             <b>{{ getFormattedDate($row->getAsignExam->getExamDet->exam_date, 'd M Y') }}</b><br>
                             Start Time
