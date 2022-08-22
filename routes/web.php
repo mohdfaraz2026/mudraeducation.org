@@ -575,6 +575,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
             Route::post('/update/{id}', [CreateUserC::class, 'update']);
         });
 
+        Route::get('/expired-exams', [CreateExamsC::class, 'expiredExams']);
         Route::prefix('/exams')->group(function () {
             Route::get('/create', [CreateExamsC::class, 'index']);
             Route::post('/store', [CreateExamsC::class, 'store']);

@@ -55,6 +55,8 @@
                   </div>
                 </div>
               </div>
+
+              {{-- <a href="javascript:void()" onclick="changeUrl()" class="btn btn-sm btn-success">change url</a> --}}
             </div>
           </div>
         </div>
@@ -62,4 +64,9 @@
       <!-- /.content -->
     </div>
   </div>
+  <script>
+    function changeUrl(){
+        window.history.pushState("Hello World", "Title", "http://127.0.0.1:8000/admin/faraz");
+    }
+  </script>
 @endsection

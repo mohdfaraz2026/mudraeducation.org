@@ -196,6 +196,10 @@
                           <td>
                             <span @class(['badge badge-dark'])
                               title="{{ $row->getQuestions->count() }} questions added.">{{ $row->getQuestions->count() }}</span>
+                            @if ($row->getQuestions->count()>0)
+                            <a title="Add more" href="{{ url('admin/exam-question/export/'.$row->id) }}"
+                            class="waves-effect waves-light btn btn-xs btn-info">Download</a>
+                            @endif
                             <a title="Add more" target="_blank" href="{{ url('admin/exam-question/' . $row->id) }}"
                               class="waves-effect waves-light btn btn-xs btn-info">
                               <i class="fa fa-plus" aria-hidden="true"></i>

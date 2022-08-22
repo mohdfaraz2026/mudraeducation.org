@@ -13,7 +13,8 @@ class CreateExamsC extends Controller
 {
     public function index($id = null)
     {
-        $rows = CreateExams::all();
+        $today = date('Y-m-d');
+        $rows = CreateExams::where('exam_date','>',$today)->get();
         // printArray($rows->toArray());
         // die;
         if ($id != null) {
@@ -94,5 +95,12 @@ class CreateExamsC extends Controller
         $field->save();
         session()->flash('smsg', 'Record has been updated successfully.');
         return redirect('admin/exams/create');
+    }
+    public function expiredExams()
+    {
+        $today = date('Y-m-d');
+        $rows = CreateExams::where('exam_date','<',$today)->get();
+        $data = compact('rows');
+        return view('backend.expired-exams')->with($data);
     }
 }

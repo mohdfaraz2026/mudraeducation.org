@@ -218,10 +218,16 @@ $seg3 = Request::segment(3);
             <i class="fa fa-angle-right"></i>
           </a>
           <ul>
-            <li class="{{ $seg2 == 'subjects' || ($seg2 == 'exams' && $seg3 == 'create') ? 'current' : '' }}">
+            <li class="{{ ($seg2 == 'exams' && $seg3 == 'create') ? 'current' : '' }}">
               <a href="{{ url('admin/exams/create') }}">
                 <i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>
-                Create Exams
+                Create New Exams
+              </a>
+            </li>
+            <li class="{{ $seg2 == 'expired-exams' ? 'current' : '' }}">
+              <a href="{{ url('admin/expired-exams') }}">
+                <i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>
+                Expired Exams
               </a>
             </li>
             <li class="{{ $seg2 == 'subjects' ? 'current' : '' }}">
