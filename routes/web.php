@@ -618,7 +618,7 @@ Route::middleware(['userNotLoggedIn'])->group(function () {
     });
 });
 
-/* ADMIN ROUTES AFTER LOGIN */
+/* EMPLOYEE ROUTES AFTER LOGIN */
 Route::middleware(['userLoggedIn'])->group(function () {
     Route::get('/employee/logout/', function () {
         session()->forget('userLoggedIn');
