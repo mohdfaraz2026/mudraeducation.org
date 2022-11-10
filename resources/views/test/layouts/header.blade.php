@@ -49,18 +49,18 @@
 
 
           @if (session()->has('end_time'))
-            <div class="time-btn d-lg-inline-flex">
-              <i class="ti-timer"></i> <span class="hide-m">Time</span> Left: &nbsp;
-              <script language="JavaScript">
-                TargetDate = "{{ date('Y-m-d H:i:s', strtotime(session()->get('end_time'))) }}";
+          <div class="time-btn d-lg-inline-flex">
+            <i class="ti-timer"></i> <span class="hide-m">Time</span> Left: &nbsp;
+            <script language="JavaScript">
+              TargetDate = "{{ date('Y-m-d H:i:s', strtotime(session()->get('end_time'))) }}";
                 CountActive = true;
                 CountStepper = -1;
                 LeadingZero = true;
                 DisplayFormat = "%%H%% : %%M%% : %%S%%";
                 FinishMessage = "Time finished!";
-              </script>
-              <script language="JavaScript" src="https://rhashemian.github.io/js/countdown.js"></script>
-            </div>
+            </script>
+            <script language="JavaScript" src="https://rhashemian.github.io/js/countdown.js"></script>
+          </div>
           @endif
           <div class="navbar-custom-menu r-side">
             <ul class="nav navbar-nav">
@@ -82,8 +82,7 @@
                       <i class="ti-user text-muted mr-2"></i>Profile
                     </a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{{ url('student-logout') }}"><i
-                        class="ti-lock text-muted mr-2"></i>
+                    <a class="dropdown-item" href="{{ url('student-logout') }}"><i class="ti-lock text-muted mr-2"></i>
                       Logout</a>
                   </li>
                 </ul>

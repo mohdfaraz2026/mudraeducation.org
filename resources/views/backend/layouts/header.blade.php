@@ -218,7 +218,7 @@ $seg3 = Request::segment(3);
             <i class="fa fa-angle-right"></i>
           </a>
           <ul>
-            <li class="{{ ($seg2 == 'exams' && $seg3 == 'create') ? 'current' : '' }}">
+            <li class="{{ $seg2 == 'exams' && $seg3 == 'create' ? 'current' : '' }}">
               <a href="{{ url('admin/exams/create') }}">
                 <i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>
                 Create New Exams
