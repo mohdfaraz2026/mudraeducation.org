@@ -12,11 +12,10 @@ class LeadType extends Model
     protected $primaryKey = 'id';
     public function getLeadCount()
     {
-        return $this->hasMany(Student::class, 'lead_type', 'slug');
+    return $this->hasMany(Student::class, 'lead_type', 'slug');
     }
     public function getAsignLead()
     {
-        return $this->hasMany(AsignLeads::class, 'lead_type', 'slug');
-
+    return $this->hasMany(AsignLeads::class, 'lead_type', 'slug');
     }
 }
