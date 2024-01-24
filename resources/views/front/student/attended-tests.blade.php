@@ -1,6 +1,6 @@
 @php
-$ct = date('Y-m-d H:i:s');
-$ctp = strtotime(date('Y-m-d H:i:s'));
+  $ct = date('Y-m-d H:i:s');
+  $ctp = strtotime(date('Y-m-d H:i:s'));
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -44,7 +44,7 @@ $ctp = strtotime(date('Y-m-d H:i:s'));
                       @php
                         // echo $attended_tp = strtotime($row->attended_at);
                         // echo '<br>';
-                        $end_time = strtotime($row->attended_at . '+'.$row->getExamDet->duration.' minutes');
+                        $end_time = strtotime($row->attended_at . '+' . $row->getExamDet->duration . ' minutes');
                       @endphp
                       <tr>
                         <td><b><a href="javascript:void()">{{ $row->getExamDet->getScholarship->name }}</a></b></td>
@@ -55,13 +55,11 @@ $ctp = strtotime(date('Y-m-d H:i:s'));
                             <span @class(['text-success', 'font-bold' => true])>Submitted</span>
                           @else
                             <span @class(['text-primary', 'font-bold' => true])>Attending</span> <br>
-                            <a href="{{ url('test/' . $row->getExamDet->token) }}"
-                              class="btn btn-sm btn-success">Join</a>
+                            <a href="{{ url('test/' . $row->getExamDet->token) }}" class="btn btn-sm btn-success">Join</a>
                           @endif
                         </td>
                         <td>
-                          <a href="{{ url('student/attended-test/' . $row->id) }}"
-                            class="btn btn-sm btn-danger">View</a>
+                          <a href="{{ url('student/attended-test/' . $row->id) }}" class="btn btn-sm btn-danger">View</a>
                         </td>
                       </tr>
                     @endforeach
