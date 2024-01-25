@@ -236,9 +236,10 @@ Route::middleware(['stdLoggedIn'])->group(function () {
   Route::get('/student/attended-tests', [StudentFc::class, 'attendedTests']);
   Route::get('/student/attended-test/{id}', [StudentFc::class, 'attendedTestDetails']);
   Route::prefix('/test')->group(function () {
+    Route::post('/start-test', [StudentTestFc::class, 'submitStartTest']);
+    Route::post('/start-test-a', [StudentTestFc::class, 'submitStartTesta']);
     Route::get('/{slug}/instruction', [StudentTestFc::class, 'instruction']);
     Route::get('/{slug}/start-test', [StudentTestFc::class, 'startTest']);
-    Route::post('/start-test', [StudentTestFc::class, 'submitStartTest']);
     Route::get('/{slug}', [StudentTestFc::class, 'test']);
     Route::get('/{slug}/{section_id}', [StudentTestFc::class, 'test']);
     Route::get('/{slug}/{section_id}/{question_id}', [StudentTestFc::class, 'test']);

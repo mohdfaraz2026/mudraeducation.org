@@ -1,8 +1,8 @@
 @php
-use App\Models\CourseCategory;
-use App\Models\Specialization;
-use App\Models\Level;
-use App\Models\CreateExams;
+  use App\Models\CourseCategory;
+  use App\Models\Specialization;
+  use App\Models\Level;
+  use App\Models\CreateExams;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -91,10 +91,10 @@ use App\Models\CreateExams;
                       </span>
                     </div>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 hide-this">
                     <div class="form-group">
                       <label>Subject Group<span class="text-danger">*</span></label>
-                      <select class="form-control" name="subject" id="spc_id" required>
+                      <select class="form-control" name="subject" id="spc_id">
                         <option value="">Select Subject</option>
                       </select>
                       <span class="text-danger">

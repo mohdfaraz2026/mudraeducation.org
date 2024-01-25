@@ -1,5 +1,5 @@
 @php
-use App\Models\ExamQuestions;
+  use App\Models\ExamQuestions;
 @endphp
 @extends('test.layouts.main')
 @push('title')

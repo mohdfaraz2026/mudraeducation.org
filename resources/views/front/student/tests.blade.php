@@ -51,8 +51,8 @@
                           @endphp
                           @if ($row->getApplication->payment_status == 'Success' || $row->getApplication->payment_status == 'Free')
                             @if ($current_time > $row->getExamDet->start_time && $current_time < $row->getExamDet->end_time)
-                              <a href="{{ url('test/' . $row->getExamDet->token) }}"
-                                class="btn btn-sm btn-success">Join</a>
+                              <a onclick="window.open('{{ url('test/' . $row->getExamDet->token) }}','test','toolbars=0,width=100%,scrollbars=1');"
+                                href="javascript:void()" href="" class="btn btn-sm btn-success">Join</a>
                             @elseif ($current_time > $row->getExamDet->end_time)
                               <span class='text-danger'>Exam expired</span>
                             @else

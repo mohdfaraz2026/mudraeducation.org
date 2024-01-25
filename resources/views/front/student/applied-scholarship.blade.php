@@ -1,5 +1,5 @@
 @php
-$c_url = request()->path();
+  $c_url = request()->path();
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -48,7 +48,7 @@ $c_url = request()->path();
                       <td>
                         Level - <b>{{ $as->getLevel->name }}</b><br>
                         Category - <b>{{ $as->getCat->category }}</b><br>
-                        Subject - <b>{{ $as->getSubject->specialization }}</b><br>
+                        {{-- Subject - <b>{{ $as->getSubject->specialization }}</b><br> --}}
                       </td>
                       <td>
                         Exam Date - <b>{{ getFormattedDate($as->exam_date, 'd M Y') }}</b><br>
@@ -76,7 +76,6 @@ $c_url = request()->path();
             </div>
           </div>
         </div>
-
 
       </div>
     </div>
