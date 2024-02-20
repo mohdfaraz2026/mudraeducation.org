@@ -127,6 +127,7 @@ Route::get('/db-seed', function () {
 });
 
 /* FRONT ROUTES */
+Route::get('exam-question/export/{exam_id}', [ExamQuestionsC::class, 'Export']);
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
 Route::get('/about', [AboutFc::class, 'index']);
