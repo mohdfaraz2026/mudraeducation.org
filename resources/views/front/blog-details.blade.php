@@ -1,5 +1,5 @@
 @php
-use App\Models\Blog;
+  use App\Models\Blog;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -17,7 +17,6 @@ use App\Models\Blog;
         </ul>
       </div>
     </div>
-
 
     <div class="container margin_60">
       <div class="row">

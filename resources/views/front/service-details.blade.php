@@ -1,7 +1,7 @@
 @php
-$n1 = rand(0, 20);
-$n2 = rand(0, 9);
-$key = $n1 + $n2;
+  $n1 = rand(0, 20);
+  $n2 = rand(0, 9);
+  $key = $n1 + $n2;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -19,7 +19,6 @@ $key = $n1 + $n2;
       </div>
     </div>
 
-
     <div class="container margin_60_35">
       <div class="main_title text-start mb-4">
         <h2 class="text-start">{{ $row->service_name }}</h2>
@@ -36,7 +35,6 @@ $key = $n1 + $n2;
           </div>
 
         </div>
-
 
         <aside class="col-lg-4">
           @if (session()->has('smsg'))
@@ -94,7 +92,8 @@ $key = $n1 + $n2;
                 </div>
                 <div class="col-md-12 col-sm-12">
                   <div class="form-group">
-                    <textarea rows="5" id="message" name="message" class="form-control" style="height:80px;" placeholder="Hello world!">{{ old('message') }}</textarea>
+                    <textarea rows="5" id="message" name="message" class="form-control" style="height:80px;"
+                      placeholder="Hello world!">{{ old('message') }}</textarea>
                   </div>
                 </div>
                 <div class="col-md-12 col-sm-12">
@@ -118,7 +117,6 @@ $key = $n1 + $n2;
         </aside>
       </div>
     </div>
-
 
   </main>
 @endsection

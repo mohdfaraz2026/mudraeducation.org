@@ -87,7 +87,6 @@
       </div>
     </div>
 
-
     <div class="bg_color_1">
       <div class="container margin_60_35">
         <div class="main_title">
@@ -114,8 +113,6 @@
       </div>
     </div>
 
-
-
     <div class="container margin_60_35">
       <div class="main_title">
         <h2>Tips while <strong>applying</strong> for <strong>Scholarships</strong></h2>
@@ -141,7 +138,6 @@
         </div>
       </div>
     </div>
-
 
     <div class="bg_color_1">
       <div class="container margin_60_35">

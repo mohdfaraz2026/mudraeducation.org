@@ -1,5 +1,5 @@
 @php
-$c_url = request()->path();
+  $c_url = request()->path();
 @endphp
 @extends('front.layouts.main')
 @push('title')

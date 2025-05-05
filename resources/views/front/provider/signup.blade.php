@@ -1,5 +1,5 @@
 @php
-use App\Models\Country;
+  use App\Models\Country;
 
 @endphp
 @extends('front.layouts.main')
@@ -89,8 +89,7 @@ use App\Models\Country;
                     <select name="provider_type_id" class="form-control" placeholder="Select Provider Type" required>
                       <option value="">Select Provider Type</option>
                       @foreach ($pt as $pt)
-                        <option value="{{ $pt->id }}"
-                          {{ old('provider_type_id') == $pt->id ? 'Selected' : '' }}>
+                        <option value="{{ $pt->id }}" {{ old('provider_type_id') == $pt->id ? 'Selected' : '' }}>
                           {{ $pt->provider_type }}</option>
                       @endforeach
                     </select>

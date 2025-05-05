@@ -92,17 +92,28 @@
                       @endphp
                       @foreach ($sectionDet as $ed)
                         @php
-                          $totalQuestion = ExamQuestions::where(['exam_id' => $row->exam_id, 'subject_id' => $ed->subject_id])->count();
+                          $totalQuestion = ExamQuestions::where([
+                              'exam_id' => $row->exam_id,
+                              'subject_id' => $ed->subject_id,
+                          ])->count();
 
                           $grandTotalQuestion = $grandTotalQuestion + $totalQuestion;
 
-                          $totalAttempted = AnswerSheet::where(['student_id' => $student_id, 'exam_id' => $row->exam_id, 'subject_id' => $ed->subject_id])
+                          $totalAttempted = AnswerSheet::where([
+                              'student_id' => $student_id,
+                              'exam_id' => $row->exam_id,
+                              'subject_id' => $ed->subject_id,
+                          ])
                               ->where('answer', '!=', '')
                               ->count();
                           $grandTotalAttempted = $grandTotalAttempted + $totalAttempted;
 
                           $anslist = AnswerSheet::with('getAnswer')
-                              ->where(['student_id' => $student_id, 'exam_id' => $row->exam_id, 'subject_id' => $ed->subject_id])
+                              ->where([
+                                  'student_id' => $student_id,
+                                  'exam_id' => $row->exam_id,
+                                  'subject_id' => $ed->subject_id,
+                              ])
                               ->where('answer', '!=', '')
                               ->get();
                           //printArray($anslist->toArray());

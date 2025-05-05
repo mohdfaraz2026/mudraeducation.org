@@ -2,8 +2,6 @@
 
 <html lang="en">
 
-
-
 <head>
 
   <meta charset="utf-8" />
@@ -16,21 +14,14 @@
 
   @stack('title')
 
-
-
   <!-- Favicons-->
 
   <link rel="shortcut icon" href="{{ url('front') }}/img/favicon.png" type="image/x-icon" />
 
-
-
   <!-- GOOGLE WEB FONT -->
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-
     rel="stylesheet" />
-
-
 
   <!-- BASE CSS -->
 
@@ -47,20 +38,12 @@
   <link href="{{ url('front/css/blog.css') }}" rel="stylesheet">
 
   <style>
-
     .hide-this {
-
       display: none;
-
     }
-
-
-
   </style>
 
 </head>
-
-
 
 <body>
 
@@ -71,8 +54,6 @@
   </div> --}}
 
   <!-- /Preload-->
-
-
 
   <div id="page">
 
@@ -94,8 +75,6 @@
 
       <!-- /btn_mobile-->
 
-
-
       <div class="container-fluid">
 
         <div class="row">
@@ -115,23 +94,20 @@
             <ul id="top_access" class="d-flex align-items-center">
 
               @if (session()->has('student_id'))
-
                 <li class="d-lg-block d-md-block d-xl-block">
 
                   <a href="{{ url('student-logout') }}" class="btn_1 text-center pt-2"
-
                     style="color: #fff !important">Logout</a>
 
                 </li>
 
                 <li><a href="{{ url('profile') }}" title="Profile"><i class="pe-7s-user"></i></a></li>
-
               @else
-
-<li class="d-none"><a href="{{ url('login') }}" class="btn_1 text-center pt-2" style="color: #fff !important">Login</a></li>
-<li class="d-block d-sm-block d-lg-none d-md-none d-xl-none"><a href="{{ url('login') }}"><i class="pe-7s-user"></i></a></li>
-<li><a href="{{ url('signup') }}" title="Sign Up"><i class="pe-7s-add-user"></i></a></li>
-
+                <li class="d-none"><a href="{{ url('login') }}" class="btn_1 text-center pt-2"
+                    style="color: #fff !important">Login</a></li>
+                <li class="d-block d-sm-block d-lg-none d-md-none d-xl-none"><a href="{{ url('login') }}"><i
+                      class="pe-7s-user"></i></a></li>
+                <li><a href="{{ url('signup') }}" title="Sign Up"><i class="pe-7s-add-user"></i></a></li>
               @endif
 
             </ul>
@@ -174,7 +150,7 @@
 
                 </li>
 
-                  <li>
+                <li>
 
                   <span><a href="{{ url('services') }}">Services</a></span>
 
@@ -221,4 +197,3 @@
       </div>
 
     </header>
-

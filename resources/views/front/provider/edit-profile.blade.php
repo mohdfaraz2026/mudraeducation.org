@@ -229,8 +229,7 @@
                         data-placeholder="Select Country" required>
                         <option value="">Select</option>
                         @foreach ($country as $cn)
-                          <option value="{{ $cn->name }}"
-                            {{ $provider->country == $cn->name ? 'Selected' : '' }}>
+                          <option value="{{ $cn->name }}" {{ $provider->country == $cn->name ? 'Selected' : '' }}>
                             {{ $cn->name }}</option>
                         @endforeach
                       </select>

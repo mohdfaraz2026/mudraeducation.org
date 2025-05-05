@@ -1,6 +1,6 @@
 @php
 
-use App\Models\Blog;
+  use App\Models\Blog;
 
 @endphp
 
@@ -40,20 +40,18 @@ use App\Models\Blog;
                     <h3> <a href="{{ url('blog/' . $row->id . '/' . $row->slug) }}">{{ $row->title }}</a> </h3>
                     <p>{{ $row->short_note }}</p>
                     <!--ul>
-                    <li>
-                      <div class="thumb"> {{-- <img src="{{ url('front') }}/img/thumb_blog.jpg" alt=""> --}} </div>
-                      {{-- Jessica
+                        <li>
+                          <div class="thumb"> {{-- <img src="{{ url('front') }}/img/thumb_blog.jpg" alt=""> --}} </div>
+                          {{-- Jessica
 
                     Hoops --}} </li>
-                    <li> {{-- <i class="icon_comment_alt"></i> 20 --}} </li>
-                  </ul-->
+                        <li> {{-- <i class="icon_comment_alt"></i> 20 --}} </li>
+                      </ul-->
                   </div>
                 </div>
               </div>
             </article>
           @endforeach
-
-
 
           {!! $rows->links('pagination::bootstrap-5') !!}
         </div>

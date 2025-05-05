@@ -5,9 +5,8 @@ namespace App\Http\Controllers\student;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Student;
-use Illuminate\Support\Facades\Mail as FacadesMail;
 use App\Mail\SendOtpMail;
-use Mail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class StudentLoginFc extends Controller

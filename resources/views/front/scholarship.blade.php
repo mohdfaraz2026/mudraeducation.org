@@ -1,43 +1,43 @@
 @php
-use App\Models\Provider;
-use App\Models\Level;
-use App\Models\Country;
-use App\Models\ProviderType;
-use App\Models\CourseCategory;
-use App\Models\Specialization;
+  use App\Models\Provider;
+  use App\Models\Level;
+  use App\Models\Country;
+  use App\Models\ProviderType;
+  use App\Models\CourseCategory;
+  use App\Models\Specialization;
 
-if ($nationality != '') {
-    $n_u = 'nationality=' . $nationality;
-} else {
-    $n_u = '';
-}
+  if ($nationality != '') {
+      $n_u = 'nationality=' . $nationality;
+  } else {
+      $n_u = '';
+  }
 
-if ($level_id != '') {
-    $l_u = 'level_id=' . $level_id;
-} else {
-    $l_u = '';
-}
+  if ($level_id != '') {
+      $l_u = 'level_id=' . $level_id;
+  } else {
+      $l_u = '';
+  }
 
-if ($intrest != '') {
-    $int_u = 'intrest=' . $intrest;
-    $actspc = Specialization::find($intrest);
-    $act_cat = $actspc->category_id;
-} else {
-    $int_u = '';
-    $act_cat = 0;
-}
+  if ($intrest != '') {
+      $int_u = 'intrest=' . $intrest;
+      $actspc = Specialization::find($intrest);
+      $act_cat = $actspc->category_id;
+  } else {
+      $int_u = '';
+      $act_cat = 0;
+  }
 
-if ($payment != '') {
-    $p_u = 'payment=' . $payment;
-} else {
-    $p_u = '';
-}
+  if ($payment != '') {
+      $p_u = 'payment=' . $payment;
+  } else {
+      $p_u = '';
+  }
 
-if ($provider_type_id != '') {
-    $pt_u = 'provider=' . $provider_type_id;
-} else {
-    $pt_u = '';
-}
+  if ($provider_type_id != '') {
+      $pt_u = 'provider=' . $provider_type_id;
+  } else {
+      $pt_u = '';
+  }
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -62,8 +62,8 @@ if ($provider_type_id != '') {
         <div class="col-lg-3">
           <div class="box_general_3 p-3 d-lg-block d-md-block d-xl-block d-sm-none d-xs-none d-none">
             <div class="fiter-title-inside">Filters
-              <a href="{{ url('scholarships') }}" type="button" class="ref-btn resetfilter"
-                title="Reset all procedures" name="reset_procedures">
+              <a href="{{ url('scholarships') }}" type="button" class="ref-btn resetfilter" title="Reset all procedures"
+                name="reset_procedures">
                 <i class="icon-arrows-cw"></i>
               </a>
             </div>
@@ -245,11 +245,11 @@ if ($provider_type_id != '') {
               $today = date('Y-m-d');
               $deadline = $row->deadline;
               if ($today > $deadline) {
-                $dl = '<span class="text-danger">Expired</span><br>Try next time';
-                $dtexp = true;
+                  $dl = '<span class="text-danger">Expired</span><br>Try next time';
+                  $dtexp = true;
               } else {
-                $dl = 'Expires in ' . dateDiff($today, $deadline) . ' days';
-                $dtexp = false;
+                  $dl = 'Expires in ' . dateDiff($today, $deadline) . ' days';
+                  $dtexp = false;
               }
               //$levels = '';
               $levelArray = [];

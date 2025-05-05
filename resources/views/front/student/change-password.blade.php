@@ -1,6 +1,6 @@
 @php
-use App\Models\Country;
-use App\Models\State;
+  use App\Models\Country;
+  use App\Models\State;
 @endphp
 @extends('front.layouts.main')
 @push('title')

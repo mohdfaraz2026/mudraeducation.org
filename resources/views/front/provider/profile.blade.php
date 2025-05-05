@@ -1,9 +1,9 @@
 @php
-if ($provider->logo_path == null) {
-    $avatar = 'front/avatars/logo.png';
-} else {
-    $avatar = $provider->logo_path;
-}
+  if ($provider->logo_path == null) {
+      $avatar = 'front/avatars/logo.png';
+  } else {
+      $avatar = $provider->logo_path;
+  }
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -97,8 +97,6 @@ if ($provider->logo_path == null) {
                 <div class="col-md-6 mb-2">
                   <i class=" icon-info-circled-1"></i> <strong>Established :</strong> {{ $provider->established }}
                 </div>
-
-
 
               </div>
               <div class="row">

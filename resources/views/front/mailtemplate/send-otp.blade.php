@@ -13,8 +13,7 @@
       <td valign="top" style="display:block;clear:both;margin:0 auto;max-width:580px;">
         <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
           <tr>
-            <td valign="top" align="center" class="masthead"
-              style="padding:20px 0;background:#03618c;color:white;">
+            <td valign="top" align="center" class="masthead" style="padding:20px 0;background:#03618c;color:white;">
               <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
                 <a href="https://mudraeducation.org" target="_blank" style="text-decoration:none;color:#ffffff;">Mudra
                   Education</a>
@@ -42,8 +41,7 @@
             </td>
           </tr>
           <tr>
-            <td valign="top" align="center" class="masthead"
-              style="padding:20px 0;background:#03618c;color:white;">
+            <td valign="top" align="center" class="masthead" style="padding:20px 0;background:#03618c;color:white;">
               <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
               </h1>
             </td>

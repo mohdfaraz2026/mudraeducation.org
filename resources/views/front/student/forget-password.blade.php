@@ -25,8 +25,8 @@
             <form method="post" action="{{ url('forget-password') }}" enctype="multipart/form-data">
               @csrf
               <div class="form-group">
-                <input name="email" type="email" class="form-control" placeholder="Enter your registered email address"
-                  value="{{ old('email') }}" required>
+                <input name="email" type="email" class="form-control"
+                  placeholder="Enter your registered email address" value="{{ old('email') }}" required>
                 <span class="text-danger">
                   @error('email')
                     {{ $message }}

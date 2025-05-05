@@ -1,6 +1,6 @@
 @php
-use App\Models\Country;
-use App\Models\State;
+  use App\Models\Country;
+  use App\Models\State;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -54,8 +54,8 @@ use App\Models\State;
                   <div class="col-md-4">
                     <div class="form-group">
                       <label>Candidate's Full Name <span class="text-danger">*</span></label>
-                      <input type="text" name="name" value="{{ old('name') ?? $student->name }}" class="form-control"
-                        placeholder="Enter Your First Name" />
+                      <input type="text" name="name" value="{{ old('name') ?? $student->name }}"
+                        class="form-control" placeholder="Enter Your First Name" />
                       @error('name')
                         <span class="text-danger">{{ $message }}</span>
                       @enderror
@@ -148,8 +148,8 @@ use App\Models\State;
                   <div class="col-md-4">
                     <div class="form-group">
                       <label>Date of Birth <span class="text-danger">*</span></label>
-                      <input type="date" name="dob" value="{{ old('dob') ?? $student->dob }}" class="form-control"
-                        placeholder="Enter date of birth" />
+                      <input type="date" name="dob" value="{{ old('dob') ?? $student->dob }}"
+                        class="form-control" placeholder="Enter date of birth" />
                       @error('dob')
                         <span class="text-danger">{{ $message }}</span>
                       @enderror

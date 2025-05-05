@@ -1,8 +1,8 @@
 @php
-use App\Models\Level;
-use App\Models\CourseCategory;
-use App\Models\Specialization;
-use App\Models\Country;
+  use App\Models\Level;
+  use App\Models\CourseCategory;
+  use App\Models\Specialization;
+  use App\Models\Country;
 @endphp
 @extends('front.layouts.main')
 @push('title')

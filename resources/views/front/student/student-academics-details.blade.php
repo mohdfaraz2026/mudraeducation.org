@@ -1,7 +1,7 @@
 @php
-use App\Models\Country;
-use App\Models\State;
-use App\Models\Level;
+  use App\Models\Country;
+  use App\Models\State;
+  use App\Models\Level;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -23,7 +23,6 @@ use App\Models\Level;
         </div>
       @endif
       @include('front.student.application-form-steps')
-
 
       @if (session()->has('smsg'))
         <div class="alert alert-success alert-dismissable">
@@ -133,7 +132,8 @@ use App\Models\Level;
                     <div class="col-md-2">
                       <div class="form-group">
                         <label>Class/Standard</label>
-                        <select name="class" type="text" class="form-control" placeholder="eg: 12th , graduation etc">
+                        <select name="class" type="text" class="form-control"
+                          placeholder="eg: 12th , graduation etc">
                           <option value="">Select</option>
                           @php
                             $level = Level::all();

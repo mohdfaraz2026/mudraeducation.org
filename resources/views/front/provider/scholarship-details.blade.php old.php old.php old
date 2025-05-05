@@ -221,10 +221,10 @@ use App\Models\Country;
                             @enderror
                           </span>
                         </div>
-                        
-                        
-                        
-                        
+
+
+
+
                       </div>
                     </div>
                     <input type="submit" class="btn_1 medium" value="Add">

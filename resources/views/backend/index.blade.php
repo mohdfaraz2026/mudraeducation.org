@@ -65,8 +65,8 @@
     </div>
   </div>
   <script>
-    function changeUrl(){
-        window.history.pushState("Hello World", "Title", "http://127.0.0.1:8000/admin/faraz");
+    function changeUrl() {
+      window.history.pushState("Hello World", "Title", "http://127.0.0.1:8000/admin/faraz");
     }
   </script>
 @endsection

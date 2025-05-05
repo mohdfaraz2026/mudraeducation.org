@@ -16,10 +16,10 @@
                     General Instructions:
 
                     <!--select class="form-control" style="width: 100px; float: right; margin-top: -7px"
-                      aria-hidden="true">
-                      <option selected="selected">English</option>
-                      <option>Hindi</option>
-                    </select-->
+                          aria-hidden="true">
+                          <option selected="selected">English</option>
+                          <option>Hindi</option>
+                        </select-->
                   </h4>
                 </div>
 

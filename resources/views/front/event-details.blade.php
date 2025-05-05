@@ -14,7 +14,6 @@
       </div>
     </div>
 
-
     <div class="container margin_60_35">
       <div class="row">
         <div class="col-lg-1"></div>
@@ -72,8 +71,8 @@
 
               <div class="col-lg-4">
                 <img src="{{ url('/front/') }}/img/ieltsAd.jpg" class="img-fluid" alt="ads">
-                <a target="_blank" href="{{ url('/scholarships') }}"
-                  class="btn_1 text-center pt-3 pb-3 w-100 mt-2 mb-3" style="color:#fff!important;">Apply Now For
+                <a target="_blank" href="{{ url('/scholarships') }}" class="btn_1 text-center pt-3 pb-3 w-100 mt-2 mb-3"
+                  style="color:#fff!important;">Apply Now For
                   Scholarship</a>
               </div>
 

@@ -1,6 +1,6 @@
 @php
-use App\Models\Country;
-use App\Models\State;
+  use App\Models\Country;
+  use App\Models\State;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -57,9 +57,7 @@ use App\Models\State;
                       <select name="c_code" class="form-control" placeholder="Country" required>
                         <option value="">Select</option>
                         @php
-                          $country = Country::orderBy('phonecode', 'ASC')
-                              ->where('phonecode', '!=', 0)
-                              ->get();
+                          $country = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
                         @endphp
                         @foreach ($country as $country)
                           <option value="{{ $country->phonecode }}"
@@ -144,13 +142,11 @@ use App\Models\State;
                   <div class="col-md-2">
                     <div class="form-group">
                       <label>State/Province <span class="text-danger">*</span></label>
-                      <input list="states" type="text" class="form-control" placeholder="Enter State" name="state"
-                        value="{{ old('state') ?? $student->state }}">
+                      <input list="states" type="text" class="form-control" placeholder="Enter State"
+                        name="state" value="{{ old('state') ?? $student->state }}">
                       <datalist id="states">
                         @php
-                          $state = State::orderBy('statename', 'ASC')
-                              ->where('country', 'IND')
-                              ->get();
+                          $state = State::orderBy('statename', 'ASC')->where('country', 'IND')->get();
                         @endphp
                         @foreach ($state as $state)
                           <option value="{{ $state->statename }}">
@@ -223,9 +219,7 @@ use App\Models\State;
                         name="parmanent_state" value="{{ old('parmanent_state') ?? $student->parmanent_state }}">
                       <datalist id="states">
                         @php
-                          $state = State::orderBy('statename', 'ASC')
-                              ->where('country', 'IND')
-                              ->get();
+                          $state = State::orderBy('statename', 'ASC')->where('country', 'IND')->get();
                         @endphp
                         @foreach ($state as $state)
                           <option value="{{ $state->parmanent_statename }}">

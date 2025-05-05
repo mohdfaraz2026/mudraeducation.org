@@ -1,11 +1,9 @@
 @php
-use App\Models\LevelDocument;
-use App\Models\StudentDocuments;
+  use App\Models\LevelDocument;
+  use App\Models\StudentDocuments;
 
-$ld = LevelDocument::with('getLevel')
-    ->whereIn('level_id', $leveldoc)
-    ->get();
-//printArray($ld->toArray());
+  $ld = LevelDocument::with('getLevel')->whereIn('level_id', $leveldoc)->get();
+  //printArray($ld->toArray());
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -42,8 +40,7 @@ $ld = LevelDocument::with('getLevel')
               @foreach ($ld as $ld)
                 <form action="{{ url('scholarship/upload-documents') }}" method="post" enctype="multipart/form-data">
                   @csrf
-                  <input type="hidden" name="document_name"
-                    value="{{ $ld->getLevel->name }} {{ $ld->document_name }}">
+                  <input type="hidden" name="document_name" value="{{ $ld->getLevel->name }} {{ $ld->document_name }}">
                   <div class="row">
                     <div class="col-md-3">
                       <div class="form-group">
@@ -98,8 +95,7 @@ $ld = LevelDocument::with('getLevel')
                   </div>
                   <div class="col-md-3">
                     @foreach ($psp as $psp)
-                      <a href="{{ asset($psp->file_path) }}" target="_blank"
-                        title="{{ $psp->document_name }}">file</a>
+                      <a href="{{ asset($psp->file_path) }}" target="_blank" title="{{ $psp->document_name }}">file</a>
                     @endforeach
                   </div>
                 </div>
@@ -127,8 +123,7 @@ $ld = LevelDocument::with('getLevel')
                   </div>
                   <div class="col-md-3">
                     @foreach ($nid as $nid)
-                      <a href="{{ asset($nid->file_path) }}" target="_blank"
-                        title="{{ $nid->document_name }}">file</a>
+                      <a href="{{ asset($nid->file_path) }}" target="_blank" title="{{ $nid->document_name }}">file</a>
                     @endforeach
                   </div>
                 </div>
@@ -156,8 +151,7 @@ $ld = LevelDocument::with('getLevel')
                   </div>
                   <div class="col-md-3">
                     @foreach ($pp as $pp)
-                      <a href="{{ asset($pp->file_path) }}" target="_blank"
-                        title="{{ $pp->document_name }}">file</a>
+                      <a href="{{ asset($pp->file_path) }}" target="_blank" title="{{ $pp->document_name }}">file</a>
                     @endforeach
                   </div>
                 </div>

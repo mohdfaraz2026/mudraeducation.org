@@ -1,7 +1,7 @@
 @php
-use App\Models\Country;
-use App\Models\Level;
-use App\Models\CourseCategory;
+  use App\Models\Country;
+  use App\Models\Level;
+  use App\Models\CourseCategory;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -37,7 +37,6 @@ use App\Models\CourseCategory;
               <p>As the initiative is supported by the Government.</p>
             </div>
           </div>
-
 
           <div class="col-lg-5 ml-auto">
             @if (session()->has('smsg'))
@@ -89,9 +88,7 @@ use App\Models\CourseCategory;
                       <select name="c_code" class="form-control" placeholder="Country" required>
                         <option value="">Country</option>
                         @php
-                          $country = Country::orderBy('phonecode', 'ASC')
-                              ->where('phonecode', '!=', 0)
-                              ->get();
+                          $country = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
                         @endphp
                         @foreach ($country as $country)
                           <option value="{{ $country->phonecode }}"
@@ -192,9 +189,9 @@ use App\Models\CourseCategory;
                   <input type="submit" class="btn_1 medium" value="Submit">
                 </p>
                 <div class="text-center">
-                    <a href="{{ url('forget-password') }}"><small>Forgot password?</small></a>
-              <a href="{{ url('login') }}" class="float-end"><small>Login</small></a>
-            </div>
+                  <a href="{{ url('forget-password') }}"><small>Forgot password?</small></a>
+                  <a href="{{ url('login') }}" class="float-end"><small>Login</small></a>
+                </div>
               </form>
             </div>
           </div>

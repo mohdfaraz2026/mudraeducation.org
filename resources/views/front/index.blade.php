@@ -16,7 +16,7 @@
 
           <!--h3>Find Scholarships Globally</h3>
 
-                                                                                            p-->
+                                                                                                  p-->
 
           <h3>Explore your Scholarship Options</h3>
 
@@ -82,10 +82,10 @@
     <div class="bg_color_1">
       <div class="container margin_60_35">
         <!-- <div class="main_title">
-            <h2>How <strong>It Works</strong>!</h2>
-            <p>Learn how Mudra's renowned merit-based scholar programmes come together to create a community of scholars
-              empowering world-wide higher education aspirants.</p>
-          </div> -->
+                  <h2>How <strong>It Works</strong>!</h2>
+                  <p>Learn how Mudra's renowned merit-based scholar programmes come together to create a community of scholars
+                    empowering world-wide higher education aspirants.</p>
+                </div> -->
         <div class="row add_bottom_30">
           <div class="col-lg-4">
             <div class="box_feat" id="icon_1"><span></span>
@@ -107,7 +107,7 @@
               <h3>Registration</h3>
               <p>Apply for scholarships using an easy-to-use form by filling all the relevant fields required. Keep an eye
 
-                out for Mudra Education Trust notifications in your inbox or on your phone for latest updates.</p>
+                out for Mudra Education notifications in your inbox or on your phone for latest updates.</p>
 
             </div>
           </div>
@@ -120,9 +120,9 @@
           <div class="col-lg-6">
             <div class="wel-content">
               <h2 class="wel-heading">Mudra <strong>Education Trust</strong></h2>
-              <p>Welcome to Mudra Education Trust, a beacon of hope and opportunity in the realm of education and
+              <p>Welcome to Mudra Education, a beacon of hope and opportunity in the realm of education and
                 community development. Founded with a deep-seated commitment to nurturing aspirations and fostering
-                leadership, Mudra Education Trust stands as a testament to the transformative power of education. Our
+                leadership, Mudra Education stands as a testament to the transformative power of education. Our
                 journey is fueled by the belief that every individual, regardless of background or circumstance, deserves
                 access to quality education that can shape a brighter future. At Mudra, we go beyond traditional
                 educational paradigms, providing life-changing scholarships and empowering students with the skills and
@@ -156,7 +156,7 @@
         <div class="flex">
           <div class="card">
             <h4>Educational Empowerment Services</h4>
-            <p>At Mudra Education Trust, we are dedicated to empowering motivated high school and graduate students to
+            <p>At Mudra Education, we are dedicated to empowering motivated high school and graduate students to
               continue their education journey. Our core initiative includes providing scholarships to individuals facing
               economic challenges.</p>
             <a class="read-btn">Read More</a>
@@ -170,7 +170,7 @@
           </div>
           <div class="card">
             <h4>Health Advancement</h4>
-            <p>Mudra Education Trust is dedicated to advancing health awareness within communities. Through targeted
+            <p>Mudra Education is dedicated to advancing health awareness within communities. Through targeted
               campaigns and initiatives, we strive to educate individuals on health-related issues, preventive measures,
               and the significance of adopting a healthy lifestyle.</p>
             <a class="read-btn">Read More</a>

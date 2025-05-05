@@ -28,7 +28,8 @@
             <p class="fs18 text-justify">The inclusion of links to other websites (both government and private
               organizations) on this website is only for the benefit of the public and students. No more information or
               ideas should be sought from the contents of such linked sites.</p>
-            <p class="fs18 text-justify">Mudra does not guarantee that such linked pages will be available at all times, or
+            <p class="fs18 text-justify">Mudra does not guarantee that such linked pages will be available at all times,
+              or
               that the connected websites will comply with the Guidelines for Indian Government Websites (GIGW).</p>
           </div>
         </div>

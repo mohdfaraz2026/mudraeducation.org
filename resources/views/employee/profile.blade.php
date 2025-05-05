@@ -85,8 +85,7 @@
                           <label class="form-label" for="username">Username</label>
                           <input type="text" class="form-control mb-2 mr-sm-2" id="username" name="username"
                             placeholder="Enter Username"
-                            value="{{ old('username') == '' ? $profile->username : old('username') }}" required
-                            readonly>
+                            value="{{ old('username') == '' ? $profile->username : old('username') }}" required readonly>
                           <span class="text-danger">
                             @error('username')
                               {{ $message }}
@@ -97,8 +96,7 @@
                           <label class="form-label" for="password">Password</label>
                           <input type="password" class="form-control mb-2 mr-sm-2" id="password" name="password"
                             placeholder="Enter Password"
-                            value="{{ old('password') == '' ? $profile->password : old('password') }}" required
-                            readonly>
+                            value="{{ old('password') == '' ? $profile->password : old('password') }}" required readonly>
                           <span class="text-danger">
                             @error('password')
                               {{ $message }}

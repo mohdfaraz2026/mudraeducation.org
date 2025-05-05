@@ -27,8 +27,7 @@
               <input type="hidden" name="remember_token" value="{{ $_GET['token'] }}">
               <div class="form-group">
                 <label>Enter New Password</label>
-                <input name="new_password" type="password" class="form-control" placeholder="Enter New Password"
-                  required>
+                <input name="new_password" type="password" class="form-control" placeholder="Enter New Password" required>
                 <span class="text-danger">
                   @error('new_password')
                     {{ $message }}
@@ -37,8 +36,8 @@
               </div>
               <div class="form-group">
                 <label>Confirm New Password</label>
-                <input name="confirm_new_password" type="password" class="form-control"
-                  placeholder="Confirm New Password" required>
+                <input name="confirm_new_password" type="password" class="form-control" placeholder="Confirm New Password"
+                  required>
                 <span class="text-danger">
                   @error('confirm_new_password')
                     {{ $message }}
