@@ -25,7 +25,7 @@ class StudentLoginFc extends Controller
     // printArray($data->all());
     // die;
     $otp = rand(1000, 9999);
-    $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+    $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     $data->validate(
       [
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
@@ -83,17 +83,18 @@ class StudentLoginFc extends Controller
     //echo "<br>";
     //echo $otp_expire_a = date("YmdHis");
     //echo "<br>";
-    //echo $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+    //echo $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     return view('front.student.confirmed-email-form');
   }
   public function submitOtp(Request $data)
   {
-    //printArray($data->all());
+    // printArray($data->all());
+    // die;
     $result = Student::find($data['id']);
     $current_time = date("YmdHis");
     if ($result->otp == $data['otp']) {
       if ($current_time > $result->otp_expire_at) {
-        $otp_expire_at = date("YmdHis", strtotime("+5 minute"));
+        $otp_expire_at = date("YmdHis", strtotime("+15 minute"));
         $new_otp = rand(1000, 9999);
         $result->otp = $new_otp;
         $result->otp_expire_at = $otp_expire_at;
@@ -155,7 +156,7 @@ class StudentLoginFc extends Controller
         }
       } else {
         $otp = rand(1000, 9999);
-        $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+        $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
 
         $emaildata = ['name' => $field->name, 'otp' => $otp];
         $dd = ['to' => $field->email, 'to_name' => $field->name, 'subject' => 'Email OTP'];

@@ -1,8 +1,8 @@
 @php
-use App\Models\AppliedScholarship;
-//$current_url = url()->current();
-//$current_url = Request::segment(1) . '/' . Request::segment(2) . '/' . Request::segment(3);
-$current_url = Request::path();
+  use App\Models\AppliedScholarship;
+  //$current_url = url()->current();
+  //$current_url = Request::segment(1) . '/' . Request::segment(2) . '/' . Request::segment(3);
+  $current_url = Request::path();
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -20,7 +20,6 @@ $current_url = Request::path();
         </ul>
       </div>
     </div>
-
 
     <div class="container margin_60_35">
       <div class="row">
@@ -75,7 +74,7 @@ $current_url = Request::path();
                     class="btn_1 text-center pt-3 pb-3 w-100 mb-3">Start Application</a>
                 @endif
                 <h6 class="mb-2">OR</h6>
-                <h6><a href="{{ url('logout') }}">Logout</a></h6>
+                <h6><a href="{{ url('student-logout') }}">Logout</a></h6>
               @else
                 <h6><a href="{{ url('login') }}">Login</a></h6>
               @endif

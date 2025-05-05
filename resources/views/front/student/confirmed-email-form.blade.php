@@ -1,5 +1,5 @@
 @php
-use App\Models\Country;
+  use App\Models\Country;
 @endphp
 @extends('front.layouts.main')
 @push('title')
@@ -26,7 +26,7 @@ use App\Models\Country;
             <div class="box_form">
               <form method="post" action="{{ url('submit-email-otp') }}" enctype="multipart/form-data">
                 @csrf
-                <h5 class="text-center mb-3">OTP will expire in 5 minute</h5>
+                <h5 class="text-center mb-3">OTP will expire in 15 minute</h5>
                 <input type="hidden" name="id" value="{{ session()->get('last_id') }}">
                 <div class="row">
                   <div class="col-md-12">
