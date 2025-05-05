@@ -381,7 +381,8 @@
         <div class="row">
           <div class="col-lg-2 col-6">
             <div id="logo_home">
-              <a href="{{ url('/') }}" title="Logo"><img src="{{ url('front/img/logo.png') }}" /></a>
+              <a href="{{ url('/') }}" title="Logo"><img
+                  src="https://gyandeep.ngo/front/assets/img/plant.png" /></a>
             </div>
           </div>
           <div class="col-lg-10 col-6">

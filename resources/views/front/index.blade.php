@@ -1,9 +1,7 @@
 @extends('front.layouts.main')
 
 @push('title')
-
   <title>Mudra Education</title>
-
 @endpush
 
 @section('main-section')
@@ -18,7 +16,7 @@
 
           <!--h3>Find Scholarships Globally</h3>
 
-                                                                                          p-->
+                                                                                            p-->
 
           <h3>Explore your Scholarship Options</h3>
 
@@ -42,7 +40,6 @@
 
                           <option value="">Select Nationality</option>
                           @foreach ($filter_nationality as $c)
-
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
                           @endforeach
                         </select>
@@ -85,10 +82,10 @@
     <div class="bg_color_1">
       <div class="container margin_60_35">
         <!-- <div class="main_title">
-          <h2>How <strong>It Works</strong>!</h2>
-          <p>Learn how Mudra's renowned merit-based scholar programmes come together to create a community of scholars
-            empowering world-wide higher education aspirants.</p>
-        </div> -->
+            <h2>How <strong>It Works</strong>!</h2>
+            <p>Learn how Mudra's renowned merit-based scholar programmes come together to create a community of scholars
+              empowering world-wide higher education aspirants.</p>
+          </div> -->
         <div class="row add_bottom_30">
           <div class="col-lg-4">
             <div class="box_feat" id="icon_1"><span></span>
@@ -118,20 +115,32 @@
       </div>
     </div>
     <div id="hero_register">
-      <div class="container margin_120_95">     
+      <div class="container margin_120_95">
         <div class="row">
           <div class="col-lg-6">
             <div class="wel-content">
-             <h2 class="wel-heading">Mudra  <strong>Education Trust</strong></h2>
-            <p>Welcome to Mudra Education Trust, a beacon of hope and opportunity in the realm of education and community development. Founded with a deep-seated commitment to nurturing aspirations and fostering leadership, Mudra Education Trust stands as a testament to the transformative power of education. Our journey is fueled by the belief that every individual, regardless of background or circumstance, deserves access to quality education that can shape a brighter future. At Mudra, we go beyond traditional educational paradigms, providing life-changing scholarships and empowering students with the skills and qualities needed to lead and contribute meaningfully to society.</p>
-            
-            <p>Our vision is rooted in the idea of a world where education is a catalyst for positive change. We strive to create an environment where equality flourishes, health is prioritized, and communities thrive. Mudra Education Trust actively engages in projects that contribute to holistic community development, aiming for sustainability and resilience. As we continue to grow and evolve, our commitment to empowering through education, fostering equality, advancing health, and building thriving communities remains unwavering. Join us on this journey of empowerment and transformation, and together, let's shape a better tomorrow for all.</p>
+              <h2 class="wel-heading">Mudra <strong>Education Trust</strong></h2>
+              <p>Welcome to Mudra Education Trust, a beacon of hope and opportunity in the realm of education and
+                community development. Founded with a deep-seated commitment to nurturing aspirations and fostering
+                leadership, Mudra Education Trust stands as a testament to the transformative power of education. Our
+                journey is fueled by the belief that every individual, regardless of background or circumstance, deserves
+                access to quality education that can shape a brighter future. At Mudra, we go beyond traditional
+                educational paradigms, providing life-changing scholarships and empowering students with the skills and
+                qualities needed to lead and contribute meaningfully to society.</p>
+
+              <p>Our vision is rooted in the idea of a world where education is a catalyst for positive change. We strive
+                to create an environment where equality flourishes, health is prioritized, and communities thrive. Mudra
+                Education Trust actively engages in projects that contribute to holistic community development, aiming for
+                sustainability and resilience. As we continue to grow and evolve, our commitment to empowering through
+                education, fostering equality, advancing health, and building thriving communities remains unwavering.
+                Join us on this journey of empowerment and transformation, and together, let's shape a better tomorrow for
+                all.</p>
             </div>
           </div>
           <!-- /col -->
           <div class="col-lg-5 ml-auto">
             <div class="welcome-img">
-             <img src="front/img/welcome.jpg">
+              <img src="front/img/welcome.jpg">
             </div>
             <!-- /box_form -->
           </div>
@@ -143,32 +152,41 @@
     </div>
     <section class="service-sec">
       <div class="container">
-         <h2>Our <strong> Services</strong></h2>
-  <div class="flex">
-    <div class="card">
-      <h4>Educational Empowerment Services</h4>
-          <p>At Mudra Education Trust, we are dedicated to empowering motivated high school and graduate students to continue their education journey. Our core initiative includes providing scholarships to individuals facing economic challenges.</p>
-      <a class="read-btn">Read More</a>
-    </div>
-    <div class="card">
-      <h4>Equality and Women's Empowerment</h4>
-          <p>We believe in fostering equality and empowering women through skill development programs. Tailored to enhance their skills, knowledge, and confidence, these programs open up new avenues for personal and professional growth.</p>
-      <a class="read-btn">Read More</a>
-    </div>
-    <div class="card">
-       <h4>Health Advancement</h4>
-          <p>Mudra Education Trust is dedicated to advancing health awareness within communities. Through targeted campaigns and initiatives, we strive to educate individuals on health-related issues, preventive measures, and the significance of adopting a healthy lifestyle.</p>
-      <a class="read-btn">Read More</a>
-    </div>
-    <div class="card">
-       <h4>Thriving Communities:</h4>
-           <p>Contributing to the development of thriving communities is a cornerstone of our mission. Mudra Education Trust engages in various community development projects, covering aspects such as infrastructure development and environmental sustainability.These initiatives aim to enhance the overall well-being of communities, </p>
-      <a class="read-btn">Read More</a>
-    </div>
-  </div>
-</div>
-      
-  </section>
+        <h2>Our <strong> Services</strong></h2>
+        <div class="flex">
+          <div class="card">
+            <h4>Educational Empowerment Services</h4>
+            <p>At Mudra Education Trust, we are dedicated to empowering motivated high school and graduate students to
+              continue their education journey. Our core initiative includes providing scholarships to individuals facing
+              economic challenges.</p>
+            <a class="read-btn">Read More</a>
+          </div>
+          <div class="card">
+            <h4>Equality and Women's Empowerment</h4>
+            <p>We believe in fostering equality and empowering women through skill development programs. Tailored to
+              enhance their skills, knowledge, and confidence, these programs open up new avenues for personal and
+              professional growth.</p>
+            <a class="read-btn">Read More</a>
+          </div>
+          <div class="card">
+            <h4>Health Advancement</h4>
+            <p>Mudra Education Trust is dedicated to advancing health awareness within communities. Through targeted
+              campaigns and initiatives, we strive to educate individuals on health-related issues, preventive measures,
+              and the significance of adopting a healthy lifestyle.</p>
+            <a class="read-btn">Read More</a>
+          </div>
+          <div class="card">
+            <h4>Thriving Communities:</h4>
+            <p>Contributing to the development of thriving communities is a cornerstone of our mission. Mudra Education
+              Trust engages in various community development projects, covering aspects such as infrastructure development
+              and environmental sustainability.These initiatives aim to enhance the overall well-being of communities,
+            </p>
+            <a class="read-btn">Read More</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
     <div class="container margin_60_35">
       <div class="main_title">
         <h2>Scholarships by <strong>Degree</strong> Level</h2>
@@ -176,7 +194,6 @@
       <div id="levelFront" class="owl-carousel owl-theme">
         <div class="item p-3">
           <div class="box_list wow fadeIn animated mb-0 pt-4"> <a href="#"><img
-
                 src="{{ url('front/') }}/img/icon-level/graduate.png" alt="" /></a>
 
             <div class="wrapper p-3 pt-2 text-center">
@@ -210,7 +227,6 @@
         </div>
         <div class="item p-3">
           <div class="box_list wow fadeIn animated mb-0 pt-4"> <a href="#"><img
-
                 src="{{ url('front/') }}/img/icon-level/diploma.png" alt="" /></a>
 
             <div class="wrapper p-3 pt-2 text-center">
@@ -226,7 +242,6 @@
         <div class="item p-3">
 
           <div class="box_list wow fadeIn animated mb-0 pt-4"> <a href="#"><img
-
                 src="{{ url('front/') }}/img/icon-level/under-graduate.png" alt="" /></a>
 
             <div class="wrapper p-3 pt-2 text-center">
@@ -242,7 +257,6 @@
         <div class="item p-3">
 
           <div class="box_list wow fadeIn animated mb-0 pt-4"> <a href="#"><img
-
                 src="{{ url('front/') }}/img/icon-level/research.png" alt="" /></a>
 
             <div class="wrapper p-3 pt-2 text-center">
@@ -252,7 +266,6 @@
         </div>
         <div class="item p-3">
           <div class="box_list wow fadeIn animated mb-0 pt-4"> <a href="#"><img
-
                 src="{{ url('front/') }}/img/icon-level/bachelor.png" alt="" /></a>
 
             <div class="wrapper p-3 pt-2 text-center">
@@ -303,9 +316,8 @@
           </div>
         </div>
         <div class="col-lg-3 col-md-6 col-6">
-          <div class="box_cat_home"><img src="{{ url('front/') }}/img/icons/law-50.png" width="60"
-
-              height="60" alt="" />
+          <div class="box_cat_home"><img src="{{ url('front/') }}/img/icons/law-50.png" width="60" height="60"
+              alt="" />
             <h3>Law</h3>
           </div>
         </div>
@@ -359,7 +371,6 @@
         </div>
         <div class="col-lg-3 col-md-6 col-6">
           <div class="box_cat_home"><img src="{{ url('front/') }}/img/icons/design-50.png" width="60"
-
               height="60" alt="" />
             <h3>Design</h3>
           </div>
@@ -400,9 +411,7 @@
               <div class="box_list wow fadeIn animated">
                 <figure style="height: inherit">
                   <a href="{{ url('scholarship/' . $s->id . '/' . $s->slug) }}">
-                    <img src="{{ asset($s->getProvider->logo_path) }}" class="img-fluid"
-
-                      alt="{{ $s->name }}" />
+                    <img src="{{ asset($s->getProvider->logo_path) }}" class="img-fluid" alt="{{ $s->name }}" />
 
                   </a>
                 </figure>
@@ -425,10 +434,7 @@
           </div>
           <div id="reccomended" class="owl-carousel owl-theme mt-4">
 
-
-
             @foreach ($blogs as $b)
-
               <div class="item mb-4">
 
                 <a href="{{ url('blog/' . $b->id . '/' . $b->slug) }}">
@@ -450,20 +456,15 @@
                 </a>
 
               </div>
-
             @endforeach
-
-
 
           </div>
 
         </div>
 
       </div>
-
     @endif
 
   </main>
 
 @endsection
-
